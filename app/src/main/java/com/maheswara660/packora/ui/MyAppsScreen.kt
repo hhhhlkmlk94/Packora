@@ -239,7 +239,7 @@ fun MyAppsScreen(
                         Icon(Icons.Outlined.SearchOff, null, Modifier.size(64.dp),
                             tint = MaterialTheme.colorScheme.outlineVariant)
                         Spacer(Modifier.height(16.dp))
-                        Text("No apps matching '$searchQuery'", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_no_apps_matching, searchQuery), fontWeight = FontWeight.Bold, fontSize = 18.sp)
                         Spacer(Modifier.height(8.dp))
                         Text(
                             "Check spelling or try a different app name.",

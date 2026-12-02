@@ -41,7 +41,7 @@
     <string name="zh_report_issue_feedback">Report Issue &amp; Feedback</string>
     <string name="zh_submit_bug_reports_or_feature_requests">Submit bug reports or feature requests</string>
     <string name="zh_open_source_license">Open Source License</string>
-    <string name="zh_view_the_project_s_license">View the project's license</string>
+    <string name="zh_view_the_project_s_license">View the project\'s license</string>
     <string name="zh_back">Back</string>
     <string name="zh_back_to_settings">Back to Settings</string>
     <string name="zh_packora_logo">Packora Logo</string>
@@ -130,7 +130,7 @@
     <string name="zh_manual">Manual</string>
     <string name="zh_never_prompts_installer_automatically_build_updates_and_tap_install_on">Never prompts installer automatically; build updates and tap Install on each card</string>
     <string name="zh_automate_update_all_only">Automate 'Update All' Only</string>
-    <string name="zh_silently_installs_updates_during_batch_update_all_single_updates_promp">Silently installs updates during batch 'Update All'; single updates prompt installer</string>
+    <string name="zh_silently_installs_updates_during_batch_update_all_single_updates_promp">Silently installs updates during batch \'Update All\'; single updates prompt installer</string>
     <string name="zh_automate_all_updates">Automate All Updates</string>
     <string name="zh_silently_installs_all_webapk_and_packora_updates_in_the_background_wit">Silently installs all WebAPK and Packora updates in the background without installer prompts</string>
     <string name="zh_choose_how_your_available_updates_are_arranged">Choose how your available updates are arranged</string>
@@ -154,8 +154,8 @@
     <string name="zh_search_installed_apps_or_packages">Search installed apps or packages...</string>
     <string name="zh_search_updates_or_packages">Search updates or packages...</string>
     <string name="zh_no_apps_yet">No apps yet</string>
-    <string name="zh_no_apps_matching">No apps matching '</string>
-    <string name="zh_no_updates_matching">No updates matching '</string>
+    <string name="zh_no_apps_matching">No apps matching “%1$s”</string>
+    <string name="zh_no_updates_matching">No updates matching “%1$s”</string>
     <string name="zh_reuse_config">Reuse Config</string>
     <string name="zh_remove">Remove</string>
     <string name="zh_uninstall">Uninstall</string>
@@ -203,4 +203,26 @@
     <string name="zh_could_not_open_app">Could not open app</string>
     <string name="zh_update_build_failed">Update build failed</string>
     <string name="zh_clear_search_text">Clear search text</string>
+    <string name="zh_system_default_material_you">System Default (Material You)</string>
+    <string name="zh_emerald_green_classic">Emerald Green (Classic)</string>
+    <string name="zh_ocean_blue">Ocean Blue</string>
+    <string name="zh_deep_purple">Deep Purple</string>
+    <string name="zh_warm_amber">Warm Amber</string>
+    <string name="zh_crimson_red">Crimson Red</string>
+    <string name="zh_rose_pink">Rose Pink</string>
+    <string name="zh_cyan_breeze">Cyan Breeze</string>
+    <string name="zh_sunset_orange">Sunset Orange</string>
+    <string name="zh_midnight_indigo">Midnight Indigo</string>
+    <string name="zh_teal_mint">Teal Mint</string>
+    <string name="zh_lime_gold">Lime Gold</string>
+    <string name="zh_coral_flame">Coral Flame</string>
+    <string name="zh_neon_green">Neon Green</string>
+    <string name="zh_electric_blue">Electric Blue</string>
+    <string name="zh_deep_violet">Deep Violet</string>
+    <string name="zh_magenta_pink">Magenta Pink</string>
+    <string name="zh_pure_gold">Pure Gold</string>
+    <string name="zh_fresh_mint">Fresh Mint</string>
+    <string name="zh_soft_peach">Soft Peach</string>
+    <string name="zh_ruby_red">Ruby Red</string>
+    <string name="zh_royal_sapphire">Royal Sapphire</string>
 </resources>

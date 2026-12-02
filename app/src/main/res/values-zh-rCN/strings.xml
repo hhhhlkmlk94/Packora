@@ -152,8 +152,8 @@
     <string name="zh_search_installed_apps_or_packages">搜索已安装的应用或包名…</string>
     <string name="zh_search_updates_or_packages">搜索更新或包名…</string>
     <string name="zh_no_apps_yet">暂无应用</string>
-    <string name="zh_no_apps_matching">没有匹配的应用：“</string>
-    <string name="zh_no_updates_matching">没有匹配的更新：“</string>
+    <string name="zh_no_apps_matching">没有匹配的应用：“%1$s”</string>
+    <string name="zh_no_updates_matching">没有匹配的更新：“%1$s”</string>
     <string name="zh_reuse_config">复用配置</string>
     <string name="zh_remove">移除</string>
     <string name="zh_uninstall">卸载</string>
@@ -203,4 +203,26 @@
     <string name="zh_uninstall_158">卸载</string>
     <string name="zh_install_164">安装</string>
     <string name="zh_remove_174">移除</string>
+    <string name="zh_system_default_material_you">系统默认（Material You）</string>
+    <string name="zh_emerald_green_classic">祖母绿（经典）</string>
+    <string name="zh_ocean_blue">海洋蓝</string>
+    <string name="zh_deep_purple">深紫色</string>
+    <string name="zh_warm_amber">暖琥珀</string>
+    <string name="zh_crimson_red">深红色</string>
+    <string name="zh_rose_pink">玫瑰粉</string>
+    <string name="zh_cyan_breeze">清新青色</string>
+    <string name="zh_sunset_orange">日落橙</string>
+    <string name="zh_midnight_indigo">午夜靛蓝</string>
+    <string name="zh_teal_mint">薄荷青</string>
+    <string name="zh_lime_gold">青柠金</string>
+    <string name="zh_coral_flame">珊瑚焰</string>
+    <string name="zh_neon_green">霓虹绿</string>
+    <string name="zh_electric_blue">电光蓝</string>
+    <string name="zh_deep_violet">深紫罗兰</string>
+    <string name="zh_magenta_pink">品红粉</string>
+    <string name="zh_pure_gold">纯金</string>
+    <string name="zh_fresh_mint">清新薄荷</string>
+    <string name="zh_soft_peach">柔和蜜桃</string>
+    <string name="zh_ruby_red">红宝石红</string>
+    <string name="zh_royal_sapphire">皇家蓝宝石</string>
 </resources>

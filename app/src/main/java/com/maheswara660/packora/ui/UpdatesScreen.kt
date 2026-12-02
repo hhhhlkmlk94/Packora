@@ -626,7 +626,7 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
                             tint = MaterialTheme.colorScheme.outlineVariant
                         )
                         Spacer(Modifier.height(16.dp))
-                        Text("No updates matching '$searchQuery'", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_no_updates_matching, searchQuery), fontWeight = FontWeight.Bold, fontSize = 18.sp)
                         Spacer(Modifier.height(8.dp))
                         Text(
                             "Check spelling or try a different app name.",
