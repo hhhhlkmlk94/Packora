@@ -225,11 +225,11 @@ fun MainAppNavigation(
     )
 
     val tabs = listOf(
-        TabItem(Screen.BUILD, context.getString(com.maheswara660.packora.R.string.zh_build), Icons.Outlined.Build, Icons.Outlined.Build),
-        TabItem(Screen.MY_APPS, context.getString(com.maheswara660.packora.R.string.zh_my_apps), Icons.Outlined.Inventory2, Icons.Outlined.Inventory2),
-        TabItem(Screen.UPDATES, context.getString(com.maheswara660.packora.R.string.zh_updates), Icons.Outlined.SystemUpdate, Icons.Outlined.SystemUpdate),
-        TabItem(Screen.HISTORY, context.getString(com.maheswara660.packora.R.string.zh_history), Icons.Outlined.History, Icons.Outlined.History),
-        TabItem(Screen.SETTINGS, context.getString(com.maheswara660.packora.R.string.zh_settings), Icons.Outlined.Settings, Icons.Outlined.Settings)
+        TabItem(Screen.BUILD, stringResource(com.maheswara660.packora.R.string.zh_build), Icons.Outlined.Build, Icons.Outlined.Build),
+        TabItem(Screen.MY_APPS, stringResource(com.maheswara660.packora.R.string.zh_my_apps), Icons.Outlined.Inventory2, Icons.Outlined.Inventory2),
+        TabItem(Screen.UPDATES, stringResource(com.maheswara660.packora.R.string.zh_updates), Icons.Outlined.SystemUpdate, Icons.Outlined.SystemUpdate),
+        TabItem(Screen.HISTORY, stringResource(com.maheswara660.packora.R.string.zh_history), Icons.Outlined.History, Icons.Outlined.History),
+        TabItem(Screen.SETTINGS, stringResource(com.maheswara660.packora.R.string.zh_settings), Icons.Outlined.Settings, Icons.Outlined.Settings)
     )
 
     Scaffold(
