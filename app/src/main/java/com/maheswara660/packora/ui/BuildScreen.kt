@@ -109,6 +109,8 @@ fun BuildScreen(
     onConfigReused: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val urlPastedMessage = stringResource(com.maheswara660.packora.R.string.zh_url_pasted_from_clipboard)
+    val clipboardEmptyMessage = stringResource(com.maheswara660.packora.R.string.zh_clipboard_is_empty)
     val coroutineScope = rememberCoroutineScope()
     val sharedPrefs = remember { context.getSharedPreferences("packora_prefs", Context.MODE_PRIVATE) }
     val historyManager = remember { BuildHistoryManager(context) }
@@ -692,9 +694,9 @@ fun BuildScreen(
                                 val clip = clipboard?.primaryClip?.getItemAt(0)?.text?.toString()
                                 if (!clip.isNullOrBlank()) {
                                     onUrlChange(clip.trim())
-                                    Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_url_pasted_from_clipboard), Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, urlPastedMessage, Toast.LENGTH_SHORT).show()
                                 } else {
-                                    Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_clipboard_is_empty), Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, clipboardEmptyMessage, Toast.LENGTH_SHORT).show()
                                 }
                             },
                             shape = RoundedCornerShape(14.dp),
