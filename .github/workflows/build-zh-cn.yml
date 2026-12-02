@@ -1,0 +1,129 @@
+name: Build Packora zh-CN (arm64-v8a)
+
+on:
+  push:
+    branches: [zh-cn]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-build-sign-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Validate Chinese localization resources
+        run: |
+          python3 - <<'PY'
+          import re
+          import xml.etree.ElementTree as ET
+          en = ET.parse('app/src/main/res/values/strings.xml').getroot()
+          zh = ET.parse('app/src/main/res/values-zh-rCN/strings.xml').getroot()
+          source = {x.attrib['name']: ''.join(x.itertext()) for x in en.findall('string')}
+          target = {x.attrib['name']: ''.join(x.itertext()) for x in zh.findall('string')}
+          assert source.keys() == target.keys(), f"Missing={sorted(source.keys()-target.keys())}; extra={sorted(target.keys()-source.keys())}"
+          fmt = re.compile(r'%(?:[0-9]+\$)?[-#+0,(]*(?:\d+)?(?:\.\d+)?[sdfoxXeEgGcCbBhHaAtT%]')
+          for key, text in source.items():
+              assert sorted(fmt.findall(text)) == sorted(fmt.findall(target[key])), f'Placeholder mismatch: {key}'
+          print(f'Validated {len(target)} Chinese resource keys.')
+          ET.parse('app/src/main/res/xml/locales_config.xml')
+          PY
+
+      - name: Run unit tests and lint
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:testDebugUnitTest :app:lintDebug --no-daemon --stacktrace
+
+      - name: Verify signing secrets and keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            [ -n "${!name:-}" ] || { echo "::error::Missing secret $name"; exit 1; }
+          done
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+
+      - name: Build template and arm64-v8a Packora APK
+        run: |
+          set -euo pipefail
+          ./gradlew :template:assembleRelease --no-daemon --stacktrace
+          mkdir -p app/src/main/assets/template
+          cp template/build/outputs/apk/release/template-release-unsigned.apk app/src/main/assets/template/webview_shell.apk
+          ./gradlew :app:assembleRelease --no-daemon --stacktrace
+
+      - name: Sign, verify certificate and verify ABI
+        id: apk
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mapfile -t apks < <(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' ! -name '*universal*')
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "::error::Expected one arm64-v8a APK, got ${#apks[@]}"
+            find app/build/outputs/apk -type f -name '*.apk' || true
+            exit 1
+          fi
+          source_apk="${apks[0]}"
+          name="Packora-zh-CN-v${GITHUB_SHA::7}-arm64-v8a.apk"
+          mkdir -p dist
+          cp "$source_apk" "dist/$name"
+          signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          zipalign=$(find "$ANDROID_HOME/build-tools" -type f -name zipalign | sort -V | tail -1)
+          "$zipalign" -f 4 "dist/$name" "$RUNNER_TEMP/aligned.apk"
+          mv "$RUNNER_TEMP/aligned.apk" "dist/$name"
+          "$signer" sign --ks "$RUNNER_TEMP/release.jks" --ks-key-alias "$KEY_ALIAS" --ks-pass "env:KEYSTORE_PASSWORD" --key-pass "env:KEY_PASSWORD" --out "$RUNNER_TEMP/signed.apk" "dist/$name"
+          mv "$RUNNER_TEMP/signed.apk" "dist/$name"
+          "$signer" verify --verbose --print-certs "dist/$name" | tee "$RUNNER_TEMP/apk-certs.txt"
+          keytool -list -v -keystore "$RUNNER_TEMP/release.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > "$RUNNER_TEMP/key-certs.txt"
+          expected=$(sed -n -E 's/.*SHA256: //p' "$RUNNER_TEMP/key-certs.txt" | head -1 | tr '[:lower:]' '[:upper:]' | tr -d ':[:space:]')
+          actual=$(sed -n 's/.*SHA-256 digest: //p' "$RUNNER_TEMP/apk-certs.txt" | head -1 | tr '[:lower:]' '[:upper:]' | tr -d ':[:space:]')
+          [ -n "$expected" ] && [ "$expected" = "$actual" ] || { echo '::error::APK signing certificate mismatch'; exit 1; }
+          python3 - "dist/$name" <<'PY'
+          import sys, zipfile
+          apk=zipfile.ZipFile(sys.argv[1])
+          libs=[x for x in apk.namelist() if x.startswith('lib/') and x.endswith('.so')]
+          invalid=[x for x in libs if not x.startswith('lib/arm64-v8a/')]
+          if invalid: raise SystemExit(f'Unexpected ABI libraries: {invalid}')
+          print(f'Native libraries verified: {libs or "none"}')
+          PY
+          sha256sum "dist/$name"
+          echo "path=dist/$name" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(grep 'versionName =' app/build.gradle.kts | head -1 | sed 's/.*= *"\(.*\)"/\1/')
+          tag="v${version}-zh-cn-${GITHUB_SHA::7}"
+          sha=$(sha256sum '${{ steps.apk.outputs.path }}' | awk '{print $1}')
+          cat > "$RUNNER_TEMP/release-notes.md" <<NOTES
+          Packora v${version} 简体中文版（仅 arm64-v8a）。
+
+          - 已通过单元测试与 lint
+          - 已通过 apksigner 验签及证书指纹匹配
+          - SHA-256：${sha}
+          NOTES
+          gh release create "$tag" '${{ steps.apk.outputs.path }}' --target "$GITHUB_SHA" \
+            --title "Packora v${version} 简体中文版（arm64-v8a）" \
+            --notes-file "$RUNNER_TEMP/release-notes.md"

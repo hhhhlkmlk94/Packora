@@ -1,5 +1,6 @@
 package com.maheswara660.packora.ui
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -64,7 +65,7 @@ fun AboutScreen(
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_back),
                         )
                     }
                 },
@@ -113,7 +114,7 @@ fun AboutScreen(
                     Column(modifier = Modifier.fillMaxWidth()) {
                         AboutActionTile(
                             icon = Icons.Rounded.Language,
-                            title = "Official Website",
+                            title = stringResource(com.maheswara660.packora.R.string.zh_official_website),
                             description = "Documentation, guides, and releases",
                             onClick = {
                                 uriHandler.openUri("https://maheswara660.github.io/Packora/")
@@ -127,7 +128,7 @@ fun AboutScreen(
 
                         AboutActionTile(
                             icon = Icons.Rounded.Code,
-                            title = "GitHub Repository",
+                            title = stringResource(com.maheswara660.packora.R.string.zh_github_repository),
                             description = "View source code, star, and contribute",
                             onClick = {
                                 uriHandler.openUri("https://github.com/maheswara660/Packora")
@@ -141,7 +142,7 @@ fun AboutScreen(
 
                         AboutActionTile(
                             icon = Icons.Rounded.Favorite,
-                            title = "Support Development",
+                            title = stringResource(com.maheswara660.packora.R.string.zh_support_development),
                             description = "Donate to help fund ongoing development",
                             onClick = {
                                 uriHandler.openUri("https://ko-fi.com/maheswara660")
@@ -155,7 +156,7 @@ fun AboutScreen(
 
                         AboutActionTile(
                             icon = Icons.Rounded.VolunteerActivism,
-                            title = "Sponsor on GitHub",
+                            title = stringResource(com.maheswara660.packora.R.string.zh_sponsor_on_github),
                             description = "Support ongoing work via GitHub Sponsors",
                             onClick = {
                                 uriHandler.openUri("https://github.com/sponsors/maheswara660")
@@ -169,7 +170,7 @@ fun AboutScreen(
 
                         AboutActionTile(
                             icon = Icons.Rounded.BugReport,
-                            title = "Report Issue & Feedback",
+                            title = stringResource(com.maheswara660.packora.R.string.zh_report_issue_feedback),
                             description = "Submit bug reports or feature requests",
                             onClick = {
                                 uriHandler.openUri("https://github.com/maheswara660/Packora/issues")
@@ -183,7 +184,7 @@ fun AboutScreen(
 
                         AboutActionTile(
                             icon = Icons.Rounded.Description,
-                            title = "Open Source License",
+                            title = stringResource(com.maheswara660.packora.R.string.zh_open_source_license),
                             description = "View the project's license",
                             onClick = {
                                 uriHandler.openUri("https://github.com/maheswara660/Packora/blob/main/LICENSE")
@@ -261,7 +262,7 @@ fun HeroAppCard() {
             if (appIconBitmap != null) {
                 Image(
                     bitmap = appIconBitmap,
-                    contentDescription = "Packora Logo",
+                    contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_packora_logo),
                     modifier = Modifier
                         .size(80.dp)
                         .clip(RoundedCornerShape(20.dp))
@@ -269,7 +270,7 @@ fun HeroAppCard() {
             } else {
                 Image(
                     painter = painterResource(id = R.mipmap.ic_launcher),
-                    contentDescription = "Packora Logo",
+                    contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_packora_logo),
                     modifier = Modifier
                         .size(80.dp)
                         .clip(RoundedCornerShape(20.dp))
@@ -357,7 +358,7 @@ fun DeveloperCard() {
                     Spacer(modifier = Modifier.width(6.dp))
                     Icon(
                         Icons.Rounded.Verified,
-                        contentDescription = "Verified Developer",
+                        contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_verified_developer),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(16.dp)
                     )

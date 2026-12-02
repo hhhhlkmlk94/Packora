@@ -1,5 +1,6 @@
 package com.maheswara660.packora.ui.components
 
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -202,7 +203,7 @@ fun PackoraAppInfoBottomSheetDialog(
 
                 // 3. Ad-Blocker & Tracker Defense
                 InfoCard(
-                    title = "Ad & Tracker Defense",
+                    title = stringResource(com.maheswara660.packora.R.string.zh_ad_tracker_defense),
                     icon = Icons.Outlined.Shield
                 ) {
                     val adBlocked = item?.adBlockEnabled == true
@@ -269,7 +270,7 @@ fun PackoraAppInfoBottomSheetDialog(
                 ) {
                     Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Launch App", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    Text(stringResource(com.maheswara660.packora.R.string.zh_launch_app), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                 }
 
                 // System App Settings
@@ -291,7 +292,7 @@ fun PackoraAppInfoBottomSheetDialog(
                 ) {
                     Icon(Icons.Outlined.Settings, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("System Info", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    Text(stringResource(com.maheswara660.packora.R.string.zh_system_info), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                 }
             }
 

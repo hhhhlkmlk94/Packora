@@ -1,5 +1,6 @@
 package com.maheswara660.packora.ui
 
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -133,7 +134,7 @@ fun MyAppsScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text("My Apps", fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_my_apps), fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
                         if (!isLoading) {
                             Text(
                                 "${apps.size} app${if (apps.size == 1) "" else "s"} installed",
@@ -162,7 +163,7 @@ fun MyAppsScreen(
                     }
 
                     IconButton(onClick = { showSortSheet = true }) {
-                        Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = "Sort Apps")
+                        Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_sort_apps))
                     }
 
                     IconButton(
@@ -171,7 +172,7 @@ fun MyAppsScreen(
                             Toast.makeText(context, "Scanning for apps...", Toast.LENGTH_SHORT).show()
                         }
                     ) {
-                        Icon(Icons.Outlined.Refresh, contentDescription = "Refresh Apps")
+                        Icon(Icons.Outlined.Refresh, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_refresh_apps))
                     }
                 }
             )
@@ -191,12 +192,12 @@ fun MyAppsScreen(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        placeholder = { Text("Search installed apps or packages...") },
+                        placeholder = { Text(stringResource(com.maheswara660.packora.R.string.zh_search_installed_apps_or_packages)) },
                         leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { searchQuery = "" }) {
-                                    Icon(Icons.Outlined.Clear, contentDescription = "Clear search text")
+                                    Icon(Icons.Outlined.Clear, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_clear_search_text))
                                 }
                             }
                         },
@@ -216,7 +217,7 @@ fun MyAppsScreen(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         PackoraDotLoader(size = 48.dp)
                         Spacer(Modifier.height(16.dp))
-                        Text("Scanning installed apps…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_scanning_installed_apps), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 apps.isEmpty() -> Box(Modifier.fillMaxSize(), Alignment.Center) {
@@ -224,7 +225,7 @@ fun MyAppsScreen(
                         Icon(Icons.Outlined.Inventory2, null, Modifier.size(72.dp),
                             tint = MaterialTheme.colorScheme.outlineVariant)
                         Spacer(Modifier.height(16.dp))
-                        Text("No apps yet", fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_no_apps_yet), fontWeight = FontWeight.Bold, fontSize = 20.sp)
                         Spacer(Modifier.height(8.dp))
                         Text(
                             "Apps you build with Packora will appear here.",
@@ -439,7 +440,7 @@ fun MyAppsScreen(
                         modifier = Modifier.weight(1f).height(48.dp),
                         shape = RoundedCornerShape(14.dp)
                     ) {
-                        Text("CANCEL", fontWeight = FontWeight.Bold)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_cancel), fontWeight = FontWeight.Bold)
                     }
                     Button(
                         onClick = {
@@ -452,7 +453,7 @@ fun MyAppsScreen(
                     ) {
                         Icon(Icons.Outlined.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("UNINSTALL", fontWeight = FontWeight.Bold)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_uninstall), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -474,8 +475,8 @@ fun MyAppsScreen(
 
     if (showSortSheet) {
         SelectionBottomSheetDialog(
-            title = "Sort Installed Apps",
-            subtitle = "Choose how your installed WebAPKs are arranged",
+            title = stringResource(com.maheswara660.packora.R.string.zh_sort_installed_apps),
+            subtitle = stringResource(com.maheswara660.packora.R.string.zh_choose_how_your_installed_webapks_are_arranged),
             icon = Icons.AutoMirrored.Outlined.Sort,
             options = listOf(
                 AppSortMode.NAME_AZ to "App Name (A-Z)",
@@ -794,7 +795,7 @@ private fun AppCard(
                 ) {
                     Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(15.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Open", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(com.maheswara660.packora.R.string.zh_open), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
 
                 FilledTonalButton(
@@ -809,7 +810,7 @@ private fun AppCard(
                 ) {
                     Icon(Icons.Outlined.Info, contentDescription = null, modifier = Modifier.size(15.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("App Info", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(com.maheswara660.packora.R.string.zh_app_info), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
 
@@ -827,7 +828,7 @@ private fun AppCard(
             ) {
                 Icon(Icons.Outlined.DeleteOutline, contentDescription = null, modifier = Modifier.size(15.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Uninstall", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(com.maheswara660.packora.R.string.zh_uninstall), fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -1000,7 +1001,7 @@ suspend fun buildAndInstall(
                 }
             } else {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(context, "Update build failed", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_update_build_failed), Toast.LENGTH_LONG).show()
                 }
             }
         } catch (e: Exception) {
@@ -1023,8 +1024,8 @@ fun openApp(context: Context, packageName: String) {
     try {
         val intent = context.packageManager.getLaunchIntentForPackage(packageName)
         if (intent != null) { intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); context.startActivity(intent) }
-        else Toast.makeText(context, "Could not open app", Toast.LENGTH_SHORT).show()
-    } catch (e: Exception) { Toast.makeText(context, "Could not open app", Toast.LENGTH_SHORT).show() }
+        else Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_could_not_open_app), Toast.LENGTH_SHORT).show()
+    } catch (e: Exception) { Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_could_not_open_app), Toast.LENGTH_SHORT).show() }
 }
 
 fun uninstallApp(context: Context, packageName: String) {

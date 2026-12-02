@@ -225,11 +225,11 @@ fun MainAppNavigation(
     )
 
     val tabs = listOf(
-        TabItem(Screen.BUILD, "Build", Icons.Outlined.Build, Icons.Outlined.Build),
-        TabItem(Screen.MY_APPS, "My Apps", Icons.Outlined.Inventory2, Icons.Outlined.Inventory2),
-        TabItem(Screen.UPDATES, "Updates", Icons.Outlined.SystemUpdate, Icons.Outlined.SystemUpdate),
-        TabItem(Screen.HISTORY, "History", Icons.Outlined.History, Icons.Outlined.History),
-        TabItem(Screen.SETTINGS, "Settings", Icons.Outlined.Settings, Icons.Outlined.Settings)
+        TabItem(Screen.BUILD, context.getString(com.maheswara660.packora.R.string.zh_build), Icons.Outlined.Build, Icons.Outlined.Build),
+        TabItem(Screen.MY_APPS, context.getString(com.maheswara660.packora.R.string.zh_my_apps), Icons.Outlined.Inventory2, Icons.Outlined.Inventory2),
+        TabItem(Screen.UPDATES, context.getString(com.maheswara660.packora.R.string.zh_updates), Icons.Outlined.SystemUpdate, Icons.Outlined.SystemUpdate),
+        TabItem(Screen.HISTORY, context.getString(com.maheswara660.packora.R.string.zh_history), Icons.Outlined.History, Icons.Outlined.History),
+        TabItem(Screen.SETTINGS, context.getString(com.maheswara660.packora.R.string.zh_settings), Icons.Outlined.Settings, Icons.Outlined.Settings)
     )
 
     Scaffold(
@@ -487,7 +487,7 @@ fun installApkFile(context: Context, apkPath: String) {
         // Verify Android 8.0+ Unknown App Sources Permission
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             if (!context.packageManager.canRequestPackageInstalls()) {
-                Toast.makeText(context, "Please allow Packora to install apps from this source", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_please_allow_packora_to_install_apps_from_this_source), Toast.LENGTH_LONG).show()
                 val permIntent = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {
                     data = Uri.parse("package:${context.packageName}")
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK

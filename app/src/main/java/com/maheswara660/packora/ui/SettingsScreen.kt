@@ -1,5 +1,6 @@
 package com.maheswara660.packora.ui
 
+import androidx.compose.ui.res.stringResource
 import android.content.Intent
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -437,7 +438,7 @@ fun SettingsScreen(
                         IconButton(onClick = { folderPickerLauncher.launch(null) }) {
                             Icon(
                                 Icons.Outlined.FolderOpen,
-                                contentDescription = "Change Folder",
+                                contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_change_folder),
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -462,7 +463,7 @@ fun SettingsScreen(
                             ) {
                                 Icon(Icons.Outlined.RestartAlt, contentDescription = null, modifier = Modifier.size(14.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Reset to Default (Downloads/Packora)", style = MaterialTheme.typography.labelSmall)
+                                Text(stringResource(com.maheswara660.packora.R.string.zh_reset_to_default_downloads_packora), style = MaterialTheme.typography.labelSmall)
                             }
                         }
                     }
@@ -658,7 +659,12 @@ fun SettingsScreen(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                updateInstallMode.title,
+                                stringResource(when (updateInstallMode) {
+                                    com.maheswara660.packora.manager.UpdateInstallMode.AUTO_PROMPT -> com.maheswara660.packora.R.string.zh_auto_prompt
+                                    com.maheswara660.packora.manager.UpdateInstallMode.MANUAL -> com.maheswara660.packora.R.string.zh_manual
+                                    com.maheswara660.packora.manager.UpdateInstallMode.UPDATE_ALL_ONLY -> com.maheswara660.packora.R.string.zh_automate_update_all_only
+                                    com.maheswara660.packora.manager.UpdateInstallMode.AUTOMATE_ALL -> com.maheswara660.packora.R.string.zh_automate_all_updates
+                                }),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -842,8 +848,8 @@ fun SettingsScreen(
         // App Theme Bottom Sheet Selector
         if (showThemeSheet) {
             SelectionBottomSheetDialog(
-                title = "Select App Theme",
-                subtitle = "Choose standard appearance or custom icon themes",
+                title = stringResource(com.maheswara660.packora.R.string.zh_select_app_theme),
+                subtitle = stringResource(com.maheswara660.packora.R.string.zh_choose_standard_appearance_or_custom_icon_themes),
                 icon = Icons.Outlined.DarkMode,
                 options = listOf(
                     AppThemeMode.SYSTEM to "System Default",
@@ -878,8 +884,8 @@ fun SettingsScreen(
         // Color Accent Bottom Sheet Selector
         if (showAccentSheet) {
             SelectionBottomSheetDialog(
-                title = "Select Color Accent",
-                subtitle = "Select system dynamic colors, icon palettes, or accents",
+                title = stringResource(com.maheswara660.packora.R.string.zh_select_color_accent),
+                subtitle = stringResource(com.maheswara660.packora.R.string.zh_select_system_dynamic_colors_icon_palettes_or_accents),
                 icon = Icons.Outlined.Palette,
                 options = listOf(
                     AppColorAccent.SYSTEM to "System Default (Material You)",
@@ -1182,14 +1188,14 @@ fun <T> SelectionBottomSheetDialog(
                     modifier = Modifier.weight(1f).height(48.dp),
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text("CANCEL", fontWeight = FontWeight.Bold)
+                    Text(stringResource(com.maheswara660.packora.R.string.zh_cancel), fontWeight = FontWeight.Bold)
                 }
                 Button(
                     onClick = { onConfirm(tempSelection) },
                     modifier = Modifier.weight(1f).height(48.dp),
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text("APPLY", fontWeight = FontWeight.Bold)
+                    Text(stringResource(com.maheswara660.packora.R.string.zh_apply), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -1485,7 +1491,7 @@ fun AppUpdateBottomSheet(
                                 .height(48.dp),
                             shape = RoundedCornerShape(16.dp)
                         ) {
-                            Text("LATER", fontWeight = FontWeight.Bold)
+                            Text(stringResource(com.maheswara660.packora.R.string.zh_later), fontWeight = FontWeight.Bold)
                         }
 
                         Button(
@@ -1497,7 +1503,7 @@ fun AppUpdateBottomSheet(
                         ) {
                             Icon(Icons.Outlined.FileDownloadDone, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("INSTALL NOW", fontWeight = FontWeight.Bold)
+                            Text(stringResource(com.maheswara660.packora.R.string.zh_install_now), fontWeight = FontWeight.Bold)
                         }
                     }
                 } else if (isDownloading) {
@@ -1514,7 +1520,7 @@ fun AppUpdateBottomSheet(
                             color = MaterialTheme.colorScheme.primary
                         )
                         Spacer(modifier = Modifier.width(10.dp))
-                        Text("DOWNLOADING UPDATE...", fontWeight = FontWeight.Bold)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_downloading_update), fontWeight = FontWeight.Bold)
                     }
                 } else if (bestAsset != null) {
                     Row(
@@ -1528,7 +1534,7 @@ fun AppUpdateBottomSheet(
                                 .height(48.dp),
                             shape = RoundedCornerShape(16.dp)
                         ) {
-                            Text("LATER", fontWeight = FontWeight.Bold)
+                            Text(stringResource(com.maheswara660.packora.R.string.zh_later), fontWeight = FontWeight.Bold)
                         }
 
                         Button(
@@ -1540,7 +1546,7 @@ fun AppUpdateBottomSheet(
                         ) {
                             Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("DOWNLOAD & INSTALL", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text(stringResource(com.maheswara660.packora.R.string.zh_download_install), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         }
                     }
                 }
@@ -1554,7 +1560,7 @@ fun AppUpdateBottomSheet(
                 ) {
                     Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("VIEW ON GITHUB", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(com.maheswara660.packora.R.string.zh_view_on_github), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -1702,7 +1708,7 @@ fun AppIconBottomSheetDialog(
                         .height(48.dp),
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text("CANCEL", fontWeight = FontWeight.Bold)
+                    Text(stringResource(com.maheswara660.packora.R.string.zh_cancel), fontWeight = FontWeight.Bold)
                 }
                 Button(
                     onClick = {
@@ -1713,7 +1719,7 @@ fun AppIconBottomSheetDialog(
                         .height(48.dp),
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text("APPLY", fontWeight = FontWeight.Bold)
+                    Text(stringResource(com.maheswara660.packora.R.string.zh_apply), fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -1818,7 +1824,12 @@ fun UpdateInstallModeBottomSheetDialog(
                             )
                             Spacer(modifier = Modifier.width(14.dp))
                             Text(
-                                text = mode.title,
+                                text = stringResource(when (mode) {
+                                    com.maheswara660.packora.manager.UpdateInstallMode.AUTO_PROMPT -> com.maheswara660.packora.R.string.zh_auto_prompt
+                                    com.maheswara660.packora.manager.UpdateInstallMode.MANUAL -> com.maheswara660.packora.R.string.zh_manual
+                                    com.maheswara660.packora.manager.UpdateInstallMode.UPDATE_ALL_ONLY -> com.maheswara660.packora.R.string.zh_automate_update_all_only
+                                    com.maheswara660.packora.manager.UpdateInstallMode.AUTOMATE_ALL -> com.maheswara660.packora.R.string.zh_automate_all_updates
+                                }),
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -1842,7 +1853,7 @@ fun UpdateInstallModeBottomSheetDialog(
                         .height(48.dp),
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text("CANCEL", fontWeight = FontWeight.Bold)
+                    Text(stringResource(com.maheswara660.packora.R.string.zh_cancel), fontWeight = FontWeight.Bold)
                 }
                 Button(
                     onClick = { onConfirm(tempSelection) },
@@ -1851,7 +1862,7 @@ fun UpdateInstallModeBottomSheetDialog(
                         .height(48.dp),
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text("APPLY", fontWeight = FontWeight.Bold)
+                    Text(stringResource(com.maheswara660.packora.R.string.zh_apply), fontWeight = FontWeight.Bold)
                 }
             }
         }

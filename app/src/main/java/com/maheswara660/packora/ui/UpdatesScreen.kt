@@ -1,5 +1,6 @@
 package com.maheswara660.packora.ui
 
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -100,7 +101,7 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
             }
         } else {
             currentInstallingApp = null
-            Toast.makeText(context, "All updates installed successfully!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_all_updates_installed_successfully), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -500,7 +501,7 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
             TopAppBar(
                 title = {
                     Column {
-                        Text("Updates", fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_updates), fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
                         if (!isLoading) {
                             Text(
                                 if (updateEligibleApps.isEmpty()) "All apps up to date"
@@ -529,7 +530,7 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
                     }
 
                     IconButton(onClick = { showSortSheet = true }) {
-                        Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = "Sort Updates")
+                        Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_sort_updates))
                     }
 
                     IconButton(
@@ -538,7 +539,7 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
                             Toast.makeText(context, "Refreshed updates", Toast.LENGTH_SHORT).show()
                         }
                     ) {
-                        Icon(Icons.Outlined.Refresh, contentDescription = "Refresh Updates")
+                        Icon(Icons.Outlined.Refresh, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_refresh_updates))
                     }
                 }
             )
@@ -558,12 +559,12 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        placeholder = { Text("Search updates or packages...") },
+                        placeholder = { Text(stringResource(com.maheswara660.packora.R.string.zh_search_updates_or_packages)) },
                         leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { searchQuery = "" }) {
-                                    Icon(Icons.Outlined.Clear, contentDescription = "Clear search text")
+                                    Icon(Icons.Outlined.Clear, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_clear_search_text))
                                 }
                             }
                         },
@@ -583,7 +584,7 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         PackoraDotLoader(size = 48.dp)
                         Spacer(Modifier.height(16.dp))
-                        Text("Scanning for updates…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_scanning_for_updates), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 updateEligibleApps.isEmpty() -> Box(Modifier.fillMaxSize(), Alignment.Center) {
@@ -686,8 +687,8 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
 
         if (showSortSheet) {
             SelectionBottomSheetDialog(
-                title = "Sort Updates",
-                subtitle = "Choose how your available updates are arranged",
+                title = stringResource(com.maheswara660.packora.R.string.zh_sort_updates),
+                subtitle = stringResource(com.maheswara660.packora.R.string.zh_choose_how_your_available_updates_are_arranged),
                 icon = Icons.AutoMirrored.Outlined.Sort,
                 options = listOf(
                     AppSortMode.NAME_AZ to "App Name (A-Z)",
@@ -886,7 +887,7 @@ private fun UpdateAppCard(
                     ) {
                         Icon(Icons.Outlined.InstallMobile, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Install", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_install), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             } else {
@@ -905,7 +906,7 @@ private fun UpdateAppCard(
                             color = MaterialTheme.colorScheme.onPrimary
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text("COMPILING...", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_compiling), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     } else {
                         Icon(Icons.Rounded.Update, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(6.dp))
@@ -1023,7 +1024,7 @@ fun UpdatesAvailableBanner(
                         ) {
                             Icon(Icons.Outlined.InstallMobile, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("PROMPT INSTALLER", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(com.maheswara660.packora.R.string.zh_prompt_installer), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
 
                         FilledTonalButton(
@@ -1036,7 +1037,7 @@ fun UpdatesAvailableBanner(
                         ) {
                             Icon(Icons.Outlined.SkipNext, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Skip", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(com.maheswara660.packora.R.string.zh_skip), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 } else {
@@ -1050,7 +1051,7 @@ fun UpdatesAvailableBanner(
                     ) {
                         Icon(Icons.Outlined.InstallMobile, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("PROMPT INSTALLER", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_prompt_installer), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             } else {

@@ -1,5 +1,6 @@
 package com.maheswara660.packora.ui
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -404,7 +405,7 @@ fun ChangelogScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text("Changelog", fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_changelog), fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
                         Text(
                             "Version history & release updates",
                             fontSize = 12.sp,
@@ -416,7 +417,7 @@ fun ChangelogScreen(
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                            contentDescription = "Back to Settings"
+                            contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_back_to_settings)
                         )
                     }
                 },

@@ -1,5 +1,6 @@
 package com.maheswara660.packora.ui
 
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -127,20 +128,20 @@ fun HistoryScreen(
                     }
 
                     IconButton(onClick = { showSortSheet = true }) {
-                        Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription = "Sort")
+                        Icon(Icons.AutoMirrored.Outlined.Sort, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_sort))
                     }
 
                     IconButton(
                         onClick = {
                             historyList = historyManager.getHistoryItems()
-                            Toast.makeText(context, "History refreshed", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_history_refreshed), Toast.LENGTH_SHORT).show()
                         }
                     ) {
-                        Icon(Icons.Outlined.Refresh, contentDescription = "Refresh History")
+                        Icon(Icons.Outlined.Refresh, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_refresh_history))
                     }
 
                     IconButton(onClick = { showClearConfirmSheet = true }, enabled = historyList.isNotEmpty()) {
-                        Icon(Icons.Outlined.DeleteForever, contentDescription = "Clear History", tint = if (historyList.isNotEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface.copy(alpha=0.3f))
+                        Icon(Icons.Outlined.DeleteForever, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_clear_history), tint = if (historyList.isNotEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface.copy(alpha=0.3f))
                     }
                 }
             )
@@ -160,12 +161,12 @@ fun HistoryScreen(
                     OutlinedTextField(
                         value = searchQuery,
                         onValueChange = { searchQuery = it },
-                        placeholder = { Text("Search built apps or URLs...") },
+                        placeholder = { Text(stringResource(com.maheswara660.packora.R.string.zh_search_built_apps_or_urls)) },
                         leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                         trailingIcon = {
                             if (searchQuery.isNotEmpty()) {
                                 IconButton(onClick = { searchQuery = "" }) {
-                                    Icon(Icons.Outlined.Clear, contentDescription = "Clear search text")
+                                    Icon(Icons.Outlined.Clear, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_clear_search_text))
                                 }
                             }
                         },
@@ -255,7 +256,7 @@ fun HistoryScreen(
                                         if (savedBitmap != null) {
                                             androidx.compose.foundation.Image(
                                                 bitmap = savedBitmap.asImageBitmap(),
-                                                contentDescription = "App Icon",
+                                                contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_app_icon),
                                                 modifier = Modifier.fillMaxSize()
                                             )
                                         } else {
@@ -334,7 +335,7 @@ fun HistoryScreen(
                                     ) {
                                         Icon(Icons.Outlined.AutoMode, contentDescription = null, modifier = Modifier.size(15.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Reuse Config", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                        Text(stringResource(com.maheswara660.packora.R.string.zh_reuse_config), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                                     }
 
                                     FilledTonalButton(
@@ -349,7 +350,7 @@ fun HistoryScreen(
                                     ) {
                                         Icon(Icons.Outlined.DeleteOutline, contentDescription = null, modifier = Modifier.size(15.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Remove", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                                        Text(stringResource(com.maheswara660.packora.R.string.zh_remove), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             }
@@ -445,14 +446,14 @@ fun HistoryScreen(
                             modifier = Modifier.weight(1f).height(48.dp),
                             shape = RoundedCornerShape(16.dp)
                         ) {
-                            Text("CANCEL", fontWeight = FontWeight.Bold)
+                            Text(stringResource(com.maheswara660.packora.R.string.zh_cancel), fontWeight = FontWeight.Bold)
                         }
                         Button(
                             onClick = {
                                 historyManager.clearAllHistory()
                                 historyList = emptyList()
                                 showClearConfirmSheet = false
-                                Toast.makeText(context, "History cleared", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_history_cleared), Toast.LENGTH_SHORT).show()
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                             modifier = Modifier.weight(1f).height(48.dp),
@@ -460,7 +461,7 @@ fun HistoryScreen(
                         ) {
                             Icon(Icons.Outlined.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("CLEAR ALL", fontWeight = FontWeight.Bold)
+                            Text(stringResource(com.maheswara660.packora.R.string.zh_clear_all), fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -626,14 +627,14 @@ fun HistoryScreen(
                             modifier = Modifier.weight(1f).height(48.dp),
                             shape = RoundedCornerShape(14.dp)
                         ) {
-                            Text("CANCEL", fontWeight = FontWeight.Bold)
+                            Text(stringResource(com.maheswara660.packora.R.string.zh_cancel), fontWeight = FontWeight.Bold)
                         }
                         Button(
                             onClick = {
                                 historyManager.deleteHistoryItem(target.id)
                                 historyList = historyManager.getHistoryItems()
                                 itemToRemove = null
-                                Toast.makeText(context, "Item removed from history", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_item_removed_from_history), Toast.LENGTH_SHORT).show()
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                             modifier = Modifier.weight(1f).height(48.dp),
@@ -641,7 +642,7 @@ fun HistoryScreen(
                         ) {
                             Icon(Icons.Outlined.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("REMOVE", fontWeight = FontWeight.Bold)
+                            Text(stringResource(com.maheswara660.packora.R.string.zh_remove), fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -650,8 +651,8 @@ fun HistoryScreen(
 
         if (showSortSheet) {
             SelectionBottomSheetDialog(
-                title = "Sort Build History",
-                subtitle = "Choose how your recorded builds are arranged",
+                title = stringResource(com.maheswara660.packora.R.string.zh_sort_build_history),
+                subtitle = stringResource(com.maheswara660.packora.R.string.zh_choose_how_your_recorded_builds_are_arranged),
                 icon = Icons.AutoMirrored.Outlined.Sort,
                 options = listOf(
                     SortMode.NEWEST to "Newest First",
