@@ -59,6 +59,7 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
     val coroutineScope = rememberCoroutineScope()
     val historyManager = remember { BuildHistoryManager(context) }
     val prefsManager = remember { PackoraPreferencesManager(context) }
+    val allUpdatesInstalledMessage = stringResource(com.maheswara660.packora.R.string.zh_all_updates_installed_successfully)
 
     val cachedApps by com.maheswara660.packora.manager.InstalledAppsManager.installedApps.collectAsState()
     val isScanning by com.maheswara660.packora.manager.InstalledAppsManager.isScanning.collectAsState()
@@ -101,7 +102,7 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
             }
         } else {
             currentInstallingApp = null
-            Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_all_updates_installed_successfully), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, allUpdatesInstalledMessage, Toast.LENGTH_SHORT).show()
         }
     }
 

@@ -134,7 +134,7 @@ fun HistoryScreen(
                     IconButton(
                         onClick = {
                             historyList = historyManager.getHistoryItems()
-                            Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_history_refreshed), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_history_refreshed), Toast.LENGTH_SHORT).show()
                         }
                     ) {
                         Icon(Icons.Outlined.Refresh, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_refresh_history))
@@ -453,7 +453,7 @@ fun HistoryScreen(
                                 historyManager.clearAllHistory()
                                 historyList = emptyList()
                                 showClearConfirmSheet = false
-                                Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_history_cleared), Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_history_cleared), Toast.LENGTH_SHORT).show()
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                             modifier = Modifier.weight(1f).height(48.dp),
@@ -634,7 +634,7 @@ fun HistoryScreen(
                                 historyManager.deleteHistoryItem(target.id)
                                 historyList = historyManager.getHistoryItems()
                                 itemToRemove = null
-                                Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_item_removed_from_history), Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_item_removed_from_history), Toast.LENGTH_SHORT).show()
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                             modifier = Modifier.weight(1f).height(48.dp),
@@ -672,6 +672,5 @@ fun HistoryScreen(
     }
 }
 }
-
 
 
