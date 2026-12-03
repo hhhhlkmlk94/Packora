@@ -41,7 +41,7 @@
     <string name="zh_report_issue_feedback">Report Issue &amp; Feedback</string>
     <string name="zh_submit_bug_reports_or_feature_requests">Submit bug reports or feature requests</string>
     <string name="zh_open_source_license">Open Source License</string>
-    <string name="zh_view_the_project_s_license">View the project&apos;s license</string>
+    <string name="zh_view_the_project_s_license">View the project\&amp;apos;s license</string>
     <string name="zh_back">Back</string>
     <string name="zh_back_to_settings">Back to Settings</string>
     <string name="zh_packora_logo">Packora Logo</string>
@@ -129,8 +129,8 @@
     <string name="zh_automatically_launches_the_package_installer_dialog_once_an_update_is_">Automatically launches the package installer dialog once an update is compiled</string>
     <string name="zh_manual">Manual</string>
     <string name="zh_never_prompts_installer_automatically_build_updates_and_tap_install_on">Never prompts installer automatically; build updates and tap Install on each card</string>
-    <string name="zh_automate_update_all_only">Automate &apos;Update All&apos; Only</string>
-    <string name="zh_silently_installs_updates_during_batch_update_all_single_updates_promp">Silently installs updates during batch &apos;Update All&apos;; single updates prompt installer</string>
+    <string name="zh_automate_update_all_only">Automate \&amp;apos;Update All\&amp;apos; Only</string>
+    <string name="zh_silently_installs_updates_during_batch_update_all_single_updates_promp">Silently installs updates during batch \&amp;apos;Update All\&amp;apos;; single updates prompt installer</string>
     <string name="zh_automate_all_updates">Automate All Updates</string>
     <string name="zh_silently_installs_all_webapk_and_packora_updates_in_the_background_wit">Silently installs all WebAPK and Packora updates in the background without installer prompts</string>
     <string name="zh_choose_how_your_available_updates_are_arranged">Choose how your available updates are arranged</string>
@@ -268,7 +268,7 @@
     <string name="zh_downloaded_apk_is_stored_in_downloads_packora_folder_safe_if_install_is_">Downloaded APK is stored in Downloads/Packora folder (safe if install is cancelled)</string>
     <string name="zh_release_notes">Release Notes</string>
     <string name="zh_github_markdown">GitHub Markdown</string>
-    <string name="zh_choose_packora_s_launcher_icon_across_your_system">Choose Packora's launcher icon across your system</string>
+    <string name="zh_choose_packora_s_launcher_icon_across_your_system">Choose Packora\&amp;apos;s launcher icon across your system</string>
     <string name="zh_choose_how_packora_installs_webapk_updates_across_your_system">Choose how Packora installs WebAPK updates across your system</string>
     <string name="zh_google_play_protect_notice">Google Play Protect Notice</string>
     <string name="zh_action_required">ACTION REQUIRED</string>
@@ -279,14 +279,14 @@ Crafted with ❤️ for the Android Community</string>
     <string name="zh_application_architecture">Application Architecture</string>
     <string name="zh_stealth_privacy_shield">Stealth Privacy Shield</string>
     <string name="zh_network_cryptography">Network &amp; Cryptography</string>
-    <string name="zh_no_apps_matching_1_s">No apps matching '%1$s'</string>
-    <string name="zh_no_updates_matching_1_s">No updates matching '%1$s'</string>
+    <string name="zh_no_apps_matching_1_s">No apps matching \&amp;apos;%1$s\&amp;apos;</string>
+    <string name="zh_no_updates_matching_1_s">No updates matching \&amp;apos;%1$s\&amp;apos;</string>
     <string name="zh_update">Update</string>
     <string name="zh_update_all_1_d">UPDATE ALL (%1$d)</string>
     <string name="zh_update_compiled_for_1_s_tap_install_to_proceed">Update compiled for %1$s! Tap Install to proceed.</string>
     <string name="zh_update_build_failed_for_1_s">Update build failed for %1$s</string>
     <string name="zh_no_webapks_with_build_configs_to_update">No WebAPKs with build configs to update</string>
-    <string name="zh_all_updates_compiled_tap_install_on_each_card_to_install">All updates compiled! Tap 'Install' on each card to install.</string>
+    <string name="zh_all_updates_compiled_tap_install_on_each_card_to_install">All updates compiled! Tap \&amp;apos;Install\&amp;apos; on each card to install.</string>
     <string name="zh_no_packages_could_be_compiled">No packages could be compiled</string>
     <string name="zh_refreshed_updates">Refreshed updates</string>
     <string name="zh_enter_a_valid_url_to_crawl_and_bundle_offline">Enter a valid URL to crawl and bundle offline</string>
@@ -302,7 +302,7 @@ Crafted with ❤️ for the Android Community</string>
     <string name="zh_open_search">Open Search</string>
     <string name="zh_app_is_not_installed">App is not installed</string>
     <string name="zh_check_for_updates">Check for Updates</string>
-    <string name="zh_version_history_what_s_new_in_v5_5_0">Version history &amp; what's new in v5.5.0</string>
+    <string name="zh_version_history_what_s_new_in_v5_5_0">Version history &amp; what\&amp;apos;s new in v5.5.0</string>
     <string name="zh_current_v5_5_0_tap_to_check_latest_release">Current: v5.5.0 • Tap to check latest release</string>
     <string name="zh_browse_releases_and_download_apks_manually">Browse releases and download APKs manually</string>
     <string name="zh_github_releases_page">GitHub Releases Page</string>
@@ -354,7 +354,7 @@ Crafted with ❤️ for the Android Community</string>
     <string name="zh_history_remove_detail">This removes the saved build record and APK reference from Packora.</string>
     <string name="zh_uninstall_title">Uninstall %1$s?</string>
     <string name="zh_uninstall_confirm">Are you sure you want to remove this WebAPK application from your device?</string>
-    <string name="zh_uninstall_explanation">This will trigger Android's native uninstaller and delete local application data.</string>
+    <string name="zh_uninstall_explanation">This will trigger Android\&amp;apos;s native uninstaller and delete local application data.</string>
     <string name="zh_about_subtitle">App Information &amp; Credits</string>
     <string name="zh_about_tagline">Transforming Web Applications into High-Performance Standalone Android WebAPKs.</string>
     <string name="zh_developer_role">Developer &amp; Open Source Creator</string>
@@ -401,5 +401,5 @@ Crafted with ❤️ for the Android Community</string>
     <string name="zh_remove_history_detail">This removes the saved build record and APK reference from Packora.</string>
     <string name="zh_uninstall_confirm_title">Uninstall %1$s?</string>
     <string name="zh_uninstall_confirm_body">Are you sure you want to remove this WebAPK application from your device?</string>
-    <string name="zh_uninstaller_explanation">This will trigger Android's native uninstaller and delete local application data.</string>
+    <string name="zh_uninstaller_explanation">This will trigger Android\&amp;apos;s native uninstaller and delete local application data.</string>
 </resources>

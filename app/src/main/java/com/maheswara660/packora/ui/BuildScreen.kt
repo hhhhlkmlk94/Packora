@@ -2922,6 +2922,7 @@ fun EnterHexColorBottomSheet(
     onDismiss: () -> Unit,
     onColorConfirmed: (Color) -> Unit
 ) {
+    val validHexColorMessage = stringResource(com.maheswara660.packora.R.string.zh_valid_hex_color)
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
