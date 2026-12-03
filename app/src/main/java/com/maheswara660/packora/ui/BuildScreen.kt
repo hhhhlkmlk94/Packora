@@ -342,7 +342,7 @@ fun BuildScreen(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            "Web to Native APK Studio",
+                            stringResource(com.maheswara660.packora.R.string.zh_web_to_native_studio),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Medium
@@ -395,7 +395,22 @@ fun BuildScreen(
                         FilterChip(
                             selected = isSelected,
                             onClick = { selectedAppType = type },
-                            label = { Text(type.displayName) },
+                            label = {
+                                Text(stringResource(when (type) {
+                                    PackoraAppType.WEB -> com.maheswara660.packora.R.string.zh_web_application
+                                    PackoraAppType.HTML -> com.maheswara660.packora.R.string.zh_offline_html_pack
+                                    PackoraAppType.FRONTEND -> com.maheswara660.packora.R.string.zh_frontend_spa
+                                    PackoraAppType.MULTI_WEB -> com.maheswara660.packora.R.string.zh_multi_site_hub
+                                    PackoraAppType.MEDIA -> com.maheswara660.packora.R.string.zh_media_streamer
+                                    PackoraAppType.NODEJS -> com.maheswara660.packora.R.string.zh_nodejs_runtime
+                                    PackoraAppType.PHP -> com.maheswara660.packora.R.string.zh_php_sqlite
+                                    PackoraAppType.PYTHON -> com.maheswara660.packora.R.string.zh_python_server
+                                    PackoraAppType.GO -> com.maheswara660.packora.R.string.zh_go_binary
+                                    PackoraAppType.WORDPRESS -> com.maheswara660.packora.R.string.zh_wordpress_portable
+                                    PackoraAppType.GALLERY -> com.maheswara660.packora.R.string.zh_media_gallery
+                                    PackoraAppType.APP_CLONER -> com.maheswara660.packora.R.string.zh_app_rebrander
+                                }))
+                            },
                             leadingIcon = {
                                 Icon(
                                     if (isSelected) Icons.Filled.Check else icon,
@@ -1794,7 +1809,7 @@ fun BuildScreen(
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                "COMPILE WEBAPK",
+                                stringResource(com.maheswara660.packora.R.string.zh_compile_webapk),
                                 fontWeight = FontWeight.Black,
                                 letterSpacing = 1.5.sp,
                                 fontSize = 15.sp

@@ -138,7 +138,7 @@ fun MyAppsScreen(
                         Text(stringResource(com.maheswara660.packora.R.string.zh_my_apps), fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
                         if (!isLoading) {
                             Text(
-                                "${apps.size} app${if (apps.size == 1) "" else "s"} installed",
+                                stringResource(com.maheswara660.packora.R.string.zh_no_apps_count, apps.size),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

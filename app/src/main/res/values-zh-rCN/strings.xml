@@ -402,4 +402,19 @@
     <string name="zh_uninstall_confirm_title">卸载 %1$s？</string>
     <string name="zh_uninstall_confirm_body">确定要从设备中移除此 WebAPK 应用吗？</string>
     <string name="zh_uninstaller_explanation">这将启动 Android 原生卸载程序并删除本地应用数据。</string>
+    <string name="zh_web_application">网页应用</string>
+    <string name="zh_offline_html_pack">离线 HTML 包</string>
+    <string name="zh_frontend_spa">前端单页应用</string>
+    <string name="zh_multi_site_hub">多站点中心</string>
+    <string name="zh_media_streamer">媒体播放器</string>
+    <string name="zh_nodejs_runtime">Node.js 运行环境</string>
+    <string name="zh_php_sqlite">PHP 与 SQLite</string>
+    <string name="zh_python_server">Python 服务器</string>
+    <string name="zh_go_binary">Go 二进制程序</string>
+    <string name="zh_wordpress_portable">便携版 WordPress</string>
+    <string name="zh_media_gallery">媒体图库</string>
+    <string name="zh_app_rebrander">应用重塑器</string>
+    <string name="zh_web_to_native_studio">网页转原生 APK 工作室</string>
+    <string name="zh_compile_webapk">编译 WebAPK</string>
+    <string name="zh_icon_theme_original">原始（经典蓝）</string>
 </resources>

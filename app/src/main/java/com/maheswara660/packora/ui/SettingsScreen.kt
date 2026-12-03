@@ -368,7 +368,7 @@ fun SettingsScreen(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                currentIconItem.displayName,
+                                stringResource(com.maheswara660.packora.R.string.zh_icon_theme_original),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

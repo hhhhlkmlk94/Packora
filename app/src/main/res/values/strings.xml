@@ -402,4 +402,19 @@ Crafted with ❤️ for the Android Community</string>
     <string name="zh_uninstall_confirm_title">Uninstall %1$s?</string>
     <string name="zh_uninstall_confirm_body">Are you sure you want to remove this WebAPK application from your device?</string>
     <string name="zh_uninstaller_explanation">This will trigger Android\&amp;apos;s native uninstaller and delete local application data.</string>
+    <string name="zh_web_application">Web Application</string>
+    <string name="zh_offline_html_pack">Offline HTML Pack</string>
+    <string name="zh_frontend_spa">Frontend SPA</string>
+    <string name="zh_multi_site_hub">Multi-Site Hub</string>
+    <string name="zh_media_streamer">Media Streamer</string>
+    <string name="zh_nodejs_runtime">Node.js Runtime</string>
+    <string name="zh_php_sqlite">PHP &amp; SQLite</string>
+    <string name="zh_python_server">Python Server</string>
+    <string name="zh_go_binary">Go Binary</string>
+    <string name="zh_wordpress_portable">WordPress Portable</string>
+    <string name="zh_media_gallery">Media Gallery</string>
+    <string name="zh_app_rebrander">App Rebrander</string>
+    <string name="zh_web_to_native_studio">Web to Native APK Studio</string>
+    <string name="zh_compile_webapk">COMPILE WEBAPK</string>
+    <string name="zh_icon_theme_original">Original (Classic Blue)</string>
 </resources>
