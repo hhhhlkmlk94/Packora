@@ -47,7 +47,7 @@ fun AboutScreen(
                 title = {
                     Column {
                         Text(
-                            "About Packora",
+                            stringResource(com.maheswara660.packora.R.string.zh_about_packora),
                             fontWeight = FontWeight.Black,
                             fontSize = 22.sp,
                             letterSpacing = (-0.5).sp,
@@ -93,7 +93,7 @@ fun AboutScreen(
             // Connect & Support Grouped Section
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = "CONNECT & SUPPORT",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_connect_support),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(start = 4.dp, bottom = 8.dp),
@@ -197,7 +197,7 @@ fun AboutScreen(
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(
-                text = "© 2026 Maheswara660\nCrafted with ❤️ for the Android Community",
+                text = stringResource(com.maheswara660.packora.R.string.zh_crafted_android_community),
                 modifier = Modifier.fillMaxWidth(),
                 style = MaterialTheme.typography.labelSmall,
                 textAlign = TextAlign.Center,
@@ -299,7 +299,7 @@ fun HeroAppCard() {
             }
 
             Text(
-                text = "Transforming Web Applications into High-Performance Standalone Android WebAPKs.",
+                text = stringResource(com.maheswara660.packora.R.string.zh_about_tagline),
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -364,7 +364,7 @@ fun DeveloperCard() {
                     )
                 }
                 Text(
-                    text = "Developer & Open Source Creator",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_developer_open_source_creator),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

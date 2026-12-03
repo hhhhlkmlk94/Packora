@@ -60,6 +60,10 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
     val historyManager = remember { BuildHistoryManager(context) }
     val prefsManager = remember { PackoraPreferencesManager(context) }
     val allUpdatesInstalledMessage = stringResource(com.maheswara660.packora.R.string.zh_all_updates_installed_successfully)
+    val noWebApksToUpdateMessage = stringResource(com.maheswara660.packora.R.string.zh_no_webapks_with_build_configs_to_update)
+    val allUpdatesCompiledMessage = stringResource(com.maheswara660.packora.R.string.zh_all_updates_compiled_tap_install_on_each_card_to_install)
+    val noPackagesCompiledMessage = stringResource(com.maheswara660.packora.R.string.zh_no_packages_could_be_compiled)
+    val updatesRefreshedMessage = stringResource(com.maheswara660.packora.R.string.zh_refreshed_updates)
 
     val cachedApps by com.maheswara660.packora.manager.InstalledAppsManager.installedApps.collectAsState()
     val isScanning by com.maheswara660.packora.manager.InstalledAppsManager.isScanning.collectAsState()
@@ -337,7 +341,7 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
     fun triggerUpdateAll() {
         val toUpdate = updateEligibleApps.filter { it.historyItem != null }
         if (toUpdate.isEmpty()) {
-            Toast.makeText(context, "No WebAPKs with build configs to update", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, noWebApksToUpdateMessage, Toast.LENGTH_SHORT).show()
             return
         }
         coroutineScope.launch {
@@ -461,13 +465,13 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
             updateAllProgressText = null
 
             if (prefsManager.updateInstallMode == UpdateInstallMode.MANUAL) {
-                Toast.makeText(context, "All updates compiled! Tap 'Install' on each card to install.", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, allUpdatesCompiledMessage, Toast.LENGTH_LONG).show()
                 refreshApps(showLoading = false)
             } else {
                 if (installQueue.isNotEmpty()) {
                     advanceInstallQueue()
                 } else {
-                    Toast.makeText(context, "No packages could be compiled", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, noPackagesCompiledMessage, Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -505,8 +509,8 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
                         Text(stringResource(com.maheswara660.packora.R.string.zh_updates), fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
                         if (!isLoading) {
                             Text(
-                                if (updateEligibleApps.isEmpty()) "All apps up to date"
-                                else "${updateEligibleApps.size} update${if (updateEligibleApps.size == 1) "" else "s"} available",
+                                if (updateEligibleApps.isEmpty()) stringResource(com.maheswara660.packora.R.string.zh_all_apps_up_to_date)
+                                else if (updateEligibleApps.size == 1) stringResource(com.maheswara660.packora.R.string.zh_updates_available_count, 1) else stringResource(com.maheswara660.packora.R.string.zh_updates_available_count_plural, updateEligibleApps.size),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -526,7 +530,7 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
                     ) {
                         Icon(
                             imageVector = if (isSearchActive) Icons.Outlined.Close else Icons.Outlined.Search,
-                            contentDescription = if (isSearchActive) "Close Search" else "Open Search"
+                            contentDescription = if (isSearchActive) stringResource(com.maheswara660.packora.R.string.zh_close_search) else stringResource(com.maheswara660.packora.R.string.zh_open_search)
                         )
                     }
 
@@ -537,7 +541,7 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
                     IconButton(
                         onClick = {
                             refreshApps()
-                            Toast.makeText(context, "Refreshed updates", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, updatesRefreshedMessage, Toast.LENGTH_SHORT).show()
                         }
                     ) {
                         Icon(Icons.Outlined.Refresh, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_refresh_updates))
@@ -604,14 +608,14 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
                         )
                         Spacer(Modifier.height(16.dp))
                         Text(
-                            "All Apps Up to Date",
+                            stringResource(com.maheswara660.packora.R.string.zh_all_apps_up_to_date),
                             fontWeight = FontWeight.Bold,
                             fontSize = 20.sp,
                             textAlign = TextAlign.Center
                         )
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            "Installed WebAPKs are running the latest version and runtime.",
+                            stringResource(com.maheswara660.packora.R.string.zh_installed_webapks_are_running_the_latest_version_and_runtime),
                             fontSize = 14.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -630,7 +634,7 @@ fun UpdatesScreen(onReuseConfig: ((HistoryItem) -> Unit)? = null) {
                         Text(stringResource(com.maheswara660.packora.R.string.zh_no_updates_matching, searchQuery), fontWeight = FontWeight.Bold, fontSize = 18.sp)
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            "Check spelling or try a different app name.",
+                            stringResource(com.maheswara660.packora.R.string.zh_updates_empty_hint),
                             fontSize = 13.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -875,7 +879,7 @@ private fun UpdateAppCard(
                     ) {
                         Icon(Icons.Rounded.Update, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Update", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_update), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
 
                     Button(
@@ -911,7 +915,7 @@ private fun UpdateAppCard(
                     } else {
                         Icon(Icons.Rounded.Update, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Update", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(com.maheswara660.packora.R.string.zh_update), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -1066,7 +1070,7 @@ fun UpdatesAvailableBanner(
                 ) {
                     Icon(Icons.Rounded.Update, contentDescription = null, modifier = Modifier.size(15.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("UPDATE ALL ($updateCount)", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(com.maheswara660.packora.R.string.zh_update_all_label, updateCount), fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }

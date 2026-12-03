@@ -158,7 +158,7 @@ fun MyAppsScreen(
                     ) {
                         Icon(
                             imageVector = if (isSearchActive) Icons.Outlined.Close else Icons.Outlined.Search,
-                            contentDescription = if (isSearchActive) "Close Search" else "Open Search"
+                            contentDescription = if (isSearchActive) stringResource(com.maheswara660.packora.R.string.zh_close_search) else stringResource(com.maheswara660.packora.R.string.zh_open_search)
                         )
                     }
 
@@ -169,7 +169,7 @@ fun MyAppsScreen(
                     IconButton(
                         onClick = {
                             com.maheswara660.packora.manager.InstalledAppsManager.scanApps(context, force = true)
-                            Toast.makeText(context, "Scanning for apps...", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_scanning_for_apps), Toast.LENGTH_SHORT).show()
                         }
                     ) {
                         Icon(Icons.Outlined.Refresh, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_refresh_apps))
@@ -228,7 +228,7 @@ fun MyAppsScreen(
                         Text(stringResource(com.maheswara660.packora.R.string.zh_no_apps_yet), fontWeight = FontWeight.Bold, fontSize = 20.sp)
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            "Apps you build with Packora will appear here.",
+                            stringResource(com.maheswara660.packora.R.string.zh_apps_you_build_with_packora_will_appear_here),
                             fontSize = 14.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -327,13 +327,13 @@ fun MyAppsScreen(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = "Uninstall ${target.appName}?",
+                        text = stringResource(com.maheswara660.packora.R.string.zh_uninstall_confirm_title, target.appName),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center
                     )
                     Text(
-                        text = "Are you sure you want to remove this WebAPK application from your device?",
+                        text = stringResource(com.maheswara660.packora.R.string.zh_uninstall_confirm_body),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -422,7 +422,7 @@ fun MyAppsScreen(
                         )
                         Spacer(modifier = Modifier.width(12.dp))
                         Text(
-                            text = "This will trigger Android's native uninstaller and delete local application data.",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_uninstaller_explanation),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
@@ -544,7 +544,7 @@ fun CompileSettingsBadges(item: HistoryItem, modifier: Modifier = Modifier) {
                 shape = RoundedCornerShape(6.dp)
             ) {
                 Text(
-                    text = "Dark Mode",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_dark_mode),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -560,7 +560,7 @@ fun CompileSettingsBadges(item: HistoryItem, modifier: Modifier = Modifier) {
                 shape = RoundedCornerShape(6.dp)
             ) {
                 Text(
-                    text = "Zoom",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_zoom),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -576,7 +576,7 @@ fun CompileSettingsBadges(item: HistoryItem, modifier: Modifier = Modifier) {
                 shape = RoundedCornerShape(6.dp)
             ) {
                 Text(
-                    text = "Copying",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_copying),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -606,7 +606,7 @@ fun CompileSettingsBadges(item: HistoryItem, modifier: Modifier = Modifier) {
                 shape = RoundedCornerShape(6.dp)
             ) {
                 Text(
-                    text = "Stealth Privacy",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_stealth_privacy),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -622,7 +622,7 @@ fun CompileSettingsBadges(item: HistoryItem, modifier: Modifier = Modifier) {
                 shape = RoundedCornerShape(6.dp)
             ) {
                 Text(
-                    text = "Ad-Blocker",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_ad_blocker),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -666,7 +666,7 @@ fun CompileSettingsBadges(item: HistoryItem, modifier: Modifier = Modifier) {
                 shape = RoundedCornerShape(6.dp)
             ) {
                 Text(
-                    text = "Per-App Key",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_per_app_key),
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1001,7 +1001,7 @@ suspend fun buildAndInstall(
                 }
             } else {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_update_build_failed), Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, "Update build failed", Toast.LENGTH_LONG).show()
                 }
             }
         } catch (e: Exception) {
@@ -1024,8 +1024,8 @@ fun openApp(context: Context, packageName: String) {
     try {
         val intent = context.packageManager.getLaunchIntentForPackage(packageName)
         if (intent != null) { intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); context.startActivity(intent) }
-        else Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_could_not_open_app), Toast.LENGTH_SHORT).show()
-    } catch (e: Exception) { Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_could_not_open_app), Toast.LENGTH_SHORT).show() }
+        else Toast.makeText(context, "Could not open app", Toast.LENGTH_SHORT).show()
+    } catch (e: Exception) { Toast.makeText(context, "Could not open app", Toast.LENGTH_SHORT).show() }
 }
 
 fun uninstallApp(context: Context, packageName: String) {

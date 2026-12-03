@@ -79,6 +79,10 @@ fun SettingsScreen(
     val uriHandler = LocalUriHandler.current
     val prefsManager = remember { PackoraPreferencesManager(context) }
     val installedVersion = remember { AppUpdateManager.getCurrentVersion(context) }
+    val checkingReleasesMessage = stringResource(com.maheswara660.packora.R.string.zh_checking_releases)
+    val updateModeSetPrefix = stringResource(com.maheswara660.packora.R.string.zh_update_mode_set_prefix)
+    val iconSetTemplate = stringResource(com.maheswara660.packora.R.string.zh_icon_set_to)
+    val downloadingTemplate = stringResource(com.maheswara660.packora.R.string.zh_downloading_asset)
 
     var currentTheme by remember { mutableStateOf(prefsManager.themeMode) }
     var currentAccent by remember { mutableStateOf(prefsManager.colorAccent) }
@@ -126,14 +130,14 @@ fun SettingsScreen(
                 title = {
                     Column {
                         Text(
-                            "Settings",
+                            stringResource(com.maheswara660.packora.R.string.zh_settings),
                             fontWeight = FontWeight.Black,
                             fontSize = 22.sp,
                             letterSpacing = (-0.5).sp,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            "Preferences & Customization",
+                            stringResource(com.maheswara660.packora.R.string.zh_preferences_customization),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Medium
@@ -157,7 +161,7 @@ fun SettingsScreen(
         ) {
             // 1. APPEARANCE & THEME SECTION
             Text(
-                "APPEARANCE & THEME",
+                stringResource(com.maheswara660.packora.R.string.zh_appearance_theme),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -199,28 +203,28 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "Theme Mode",
+                                stringResource(com.maheswara660.packora.R.string.zh_theme_mode),
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             val themeLabel = when (currentTheme) {
-                                AppThemeMode.SYSTEM -> "System Default"
-                                AppThemeMode.LIGHT -> "Light Theme"
-                                AppThemeMode.DARK -> "Dark Theme"
-                                AppThemeMode.AMOLED -> "AMOLED Pitch Dark"
-                                AppThemeMode.THEME_ORIGINAL -> "Original (Classic Blue)"
-                                AppThemeMode.THEME_CYBER_LIME -> "Cyber Lime"
-                                AppThemeMode.THEME_RUBY_BLAZE -> "Ruby Blaze"
-                                AppThemeMode.THEME_OCEAN_TEAL -> "Ocean Teal"
-                                AppThemeMode.THEME_FROST_WHITE -> "Frost White"
-                                AppThemeMode.THEME_NEON_INDIGO -> "Neon Indigo"
-                                AppThemeMode.THEME_DEEP_SAPPHIRE -> "Deep Sapphire"
-                                AppThemeMode.THEME_ELECTRIC_AZURE -> "Electric Azure"
-                                AppThemeMode.THEME_EMERALD_GREEN -> "Emerald Green"
-                                AppThemeMode.THEME_ROYAL_VIOLET -> "Royal Violet"
-                                AppThemeMode.THEME_AMBER_SUNSET -> "Amber Sunset"
-                                AppThemeMode.THEME_STEALTH_ONYX -> "Stealth Onyx"
+                                AppThemeMode.SYSTEM -> stringResource(com.maheswara660.packora.R.string.zh_system_default)
+                                AppThemeMode.LIGHT -> stringResource(com.maheswara660.packora.R.string.zh_light_theme)
+                                AppThemeMode.DARK -> stringResource(com.maheswara660.packora.R.string.zh_dark_theme)
+                                AppThemeMode.AMOLED -> stringResource(com.maheswara660.packora.R.string.zh_amoled_pitch_dark)
+                                AppThemeMode.THEME_ORIGINAL -> stringResource(com.maheswara660.packora.R.string.zh_original_classic_blue)
+                                AppThemeMode.THEME_CYBER_LIME -> stringResource(com.maheswara660.packora.R.string.zh_cyber_lime)
+                                AppThemeMode.THEME_RUBY_BLAZE -> stringResource(com.maheswara660.packora.R.string.zh_ruby_blaze)
+                                AppThemeMode.THEME_OCEAN_TEAL -> stringResource(com.maheswara660.packora.R.string.zh_ocean_teal)
+                                AppThemeMode.THEME_FROST_WHITE -> stringResource(com.maheswara660.packora.R.string.zh_frost_white)
+                                AppThemeMode.THEME_NEON_INDIGO -> stringResource(com.maheswara660.packora.R.string.zh_neon_indigo)
+                                AppThemeMode.THEME_DEEP_SAPPHIRE -> stringResource(com.maheswara660.packora.R.string.zh_deep_sapphire)
+                                AppThemeMode.THEME_ELECTRIC_AZURE -> stringResource(com.maheswara660.packora.R.string.zh_electric_azure)
+                                AppThemeMode.THEME_EMERALD_GREEN -> stringResource(com.maheswara660.packora.R.string.zh_emerald_green)
+                                AppThemeMode.THEME_ROYAL_VIOLET -> stringResource(com.maheswara660.packora.R.string.zh_royal_violet)
+                                AppThemeMode.THEME_AMBER_SUNSET -> stringResource(com.maheswara660.packora.R.string.zh_amber_sunset)
+                                AppThemeMode.THEME_STEALTH_ONYX -> stringResource(com.maheswara660.packora.R.string.zh_stealth_onyx)
                             }
                             Text(
                                 themeLabel,
@@ -266,46 +270,46 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "Color Accent",
+                                stringResource(com.maheswara660.packora.R.string.zh_color_accent),
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             val accentLabel = when (currentAccent) {
-                                AppColorAccent.SYSTEM -> "Material You (System)"
-                                AppColorAccent.ORIGINAL -> "Original (Classic Blue)"
-                                AppColorAccent.CYBER_LIME -> "Cyber Lime"
-                                AppColorAccent.RUBY_BLAZE -> "Ruby Blaze"
-                                AppColorAccent.OCEAN_TEAL -> "Ocean Teal"
-                                AppColorAccent.FROST_WHITE -> "Frost White"
-                                AppColorAccent.NEON_INDIGO -> "Neon Indigo"
-                                AppColorAccent.DEEP_SAPPHIRE -> "Deep Sapphire"
-                                AppColorAccent.ELECTRIC_AZURE -> "Electric Azure"
-                                AppColorAccent.EMERALD_GREEN -> "Emerald Green"
-                                AppColorAccent.ROYAL_VIOLET -> "Royal Violet"
-                                AppColorAccent.AMBER_SUNSET -> "Amber Sunset"
-                                AppColorAccent.STEALTH_ONYX -> "Stealth Onyx"
-                                AppColorAccent.EMERALD -> "Emerald Green (Classic)"
-                                AppColorAccent.OCEAN -> "Ocean Blue"
-                                AppColorAccent.PURPLE -> "Deep Purple"
-                                AppColorAccent.AMBER -> "Warm Amber"
-                                AppColorAccent.CRIMSON -> "Crimson Red"
-                                AppColorAccent.ROSE -> "Rose Pink"
-                                AppColorAccent.CYAN -> "Cyan Breeze"
-                                AppColorAccent.ORANGE -> "Sunset Orange"
-                                AppColorAccent.INDIGO -> "Midnight Indigo"
-                                AppColorAccent.TEAL -> "Teal Mint"
-                                AppColorAccent.LIME -> "Lime Gold"
-                                AppColorAccent.CORAL -> "Coral Flame"
-                                AppColorAccent.NEON_GREEN -> "Neon Green"
-                                AppColorAccent.ELECTRIC_BLUE -> "Electric Blue"
-                                AppColorAccent.DEEP_VIOLET -> "Deep Violet"
-                                AppColorAccent.MAGENTA -> "Magenta Pink"
-                                AppColorAccent.GOLD -> "Pure Gold"
-                                AppColorAccent.MINT -> "Fresh Mint"
-                                AppColorAccent.PEACH -> "Soft Peach"
-                                AppColorAccent.RUBY -> "Ruby Red"
-                                AppColorAccent.SAPPHIRE -> "Royal Sapphire"
+                                AppColorAccent.SYSTEM -> stringResource(com.maheswara660.packora.R.string.zh_material_you_system)
+                                AppColorAccent.ORIGINAL -> stringResource(com.maheswara660.packora.R.string.zh_original_classic_blue)
+                                AppColorAccent.CYBER_LIME -> stringResource(com.maheswara660.packora.R.string.zh_cyber_lime)
+                                AppColorAccent.RUBY_BLAZE -> stringResource(com.maheswara660.packora.R.string.zh_ruby_blaze)
+                                AppColorAccent.OCEAN_TEAL -> stringResource(com.maheswara660.packora.R.string.zh_ocean_teal)
+                                AppColorAccent.FROST_WHITE -> stringResource(com.maheswara660.packora.R.string.zh_frost_white)
+                                AppColorAccent.NEON_INDIGO -> stringResource(com.maheswara660.packora.R.string.zh_neon_indigo)
+                                AppColorAccent.DEEP_SAPPHIRE -> stringResource(com.maheswara660.packora.R.string.zh_deep_sapphire)
+                                AppColorAccent.ELECTRIC_AZURE -> stringResource(com.maheswara660.packora.R.string.zh_electric_azure)
+                                AppColorAccent.EMERALD_GREEN -> stringResource(com.maheswara660.packora.R.string.zh_emerald_green)
+                                AppColorAccent.ROYAL_VIOLET -> stringResource(com.maheswara660.packora.R.string.zh_royal_violet)
+                                AppColorAccent.AMBER_SUNSET -> stringResource(com.maheswara660.packora.R.string.zh_amber_sunset)
+                                AppColorAccent.STEALTH_ONYX -> stringResource(com.maheswara660.packora.R.string.zh_stealth_onyx)
+                                AppColorAccent.EMERALD -> stringResource(com.maheswara660.packora.R.string.zh_emerald_green_classic)
+                                AppColorAccent.OCEAN -> stringResource(com.maheswara660.packora.R.string.zh_ocean_blue)
+                                AppColorAccent.PURPLE -> stringResource(com.maheswara660.packora.R.string.zh_deep_purple)
+                                AppColorAccent.AMBER -> stringResource(com.maheswara660.packora.R.string.zh_warm_amber)
+                                AppColorAccent.CRIMSON -> stringResource(com.maheswara660.packora.R.string.zh_crimson_red)
+                                AppColorAccent.ROSE -> stringResource(com.maheswara660.packora.R.string.zh_rose_pink)
+                                AppColorAccent.CYAN -> stringResource(com.maheswara660.packora.R.string.zh_cyan_breeze)
+                                AppColorAccent.ORANGE -> stringResource(com.maheswara660.packora.R.string.zh_sunset_orange)
+                                AppColorAccent.INDIGO -> stringResource(com.maheswara660.packora.R.string.zh_midnight_indigo)
+                                AppColorAccent.TEAL -> stringResource(com.maheswara660.packora.R.string.zh_teal_mint)
+                                AppColorAccent.LIME -> stringResource(com.maheswara660.packora.R.string.zh_lime_gold)
+                                AppColorAccent.CORAL -> stringResource(com.maheswara660.packora.R.string.zh_coral_flame)
+                                AppColorAccent.NEON_GREEN -> stringResource(com.maheswara660.packora.R.string.zh_neon_green)
+                                AppColorAccent.ELECTRIC_BLUE -> stringResource(com.maheswara660.packora.R.string.zh_electric_blue)
+                                AppColorAccent.DEEP_VIOLET -> stringResource(com.maheswara660.packora.R.string.zh_deep_violet)
+                                AppColorAccent.MAGENTA -> stringResource(com.maheswara660.packora.R.string.zh_magenta_pink)
+                                AppColorAccent.GOLD -> stringResource(com.maheswara660.packora.R.string.zh_pure_gold)
+                                AppColorAccent.MINT -> stringResource(com.maheswara660.packora.R.string.zh_fresh_mint)
+                                AppColorAccent.PEACH -> stringResource(com.maheswara660.packora.R.string.zh_soft_peach)
+                                AppColorAccent.RUBY -> stringResource(com.maheswara660.packora.R.string.zh_ruby_red)
+                                AppColorAccent.SAPPHIRE -> stringResource(com.maheswara660.packora.R.string.zh_royal_sapphire)
                             }
                             Text(
                                 accentLabel,
@@ -377,7 +381,7 @@ fun SettingsScreen(
 
             // 2. STORAGE & BUILD OUTPUT SECTION
             Text(
-                "STORAGE & BUILD OUTPUT",
+                stringResource(com.maheswara660.packora.R.string.zh_storage_build_output),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -417,7 +421,7 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "APK Output Destination",
+                                stringResource(com.maheswara660.packora.R.string.zh_apk_output_destination),
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -425,7 +429,7 @@ fun SettingsScreen(
                             val locationLabel = if (useCustomStorage && !customStorageFolder.isNullOrBlank()) {
                                 customStorageFolder!!
                             } else {
-                                "Downloads/Packora/* (Default)"
+                                stringResource(com.maheswara660.packora.R.string.zh_downloads_packora_default)
                             }
                             Text(
                                 locationLabel,
@@ -500,14 +504,14 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "Auto-Delete APKs After Install",
+                                stringResource(com.maheswara660.packora.R.string.zh_auto_delete_apks_after_install),
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                if (autoDeleteApks) "Deletes compiled or downloaded APKs after successful installation"
-                                else "Keeps APKs in Downloads/Packora after installation",
+                                if (autoDeleteApks) stringResource(com.maheswara660.packora.R.string.zh_deletes_compiled_or_downloaded_apks_after_successful_installation)
+                                else stringResource(com.maheswara660.packora.R.string.zh_settings_auto_delete_disabled),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -526,7 +530,7 @@ fun SettingsScreen(
 
             // 2.5 APP UPDATES SECTION
             Text(
-                "APP UPDATES",
+                stringResource(com.maheswara660.packora.R.string.zh_app_updates),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary,
@@ -555,7 +559,7 @@ fun SettingsScreen(
                                             isCheckingUpdate = false
                                             Toast.makeText(
                                                 context,
-                                                "Packora is up to date (v${result.currentVersion})",
+                                                context.getString(com.maheswara660.packora.R.string.zh_update_check_up_to_date, result.currentVersion),
                                                 Toast.LENGTH_SHORT
                                             ).show()
                                         }
@@ -568,7 +572,7 @@ fun SettingsScreen(
                                             isCheckingUpdate = false
                                             Toast.makeText(
                                                 context,
-                                                "Update check failed: ${result.message}",
+                                                context.getString(com.maheswara660.packora.R.string.zh_update_check_failed, result.message),
                                                 Toast.LENGTH_LONG
                                             ).show()
                                         }
@@ -595,13 +599,13 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "Check for Updates",
+                                stringResource(com.maheswara660.packora.R.string.zh_check_for_updates),
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                if (isCheckingUpdate) "Checking GitHub releases..." else "Current: v$installedVersion • Tap to check latest release",
+                                if (isCheckingUpdate) checkingReleasesMessage else stringResource(com.maheswara660.packora.R.string.zh_settings_current_release, "v$installedVersion"),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -653,7 +657,7 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "Update Installation Mode",
+                                stringResource(com.maheswara660.packora.R.string.zh_update_installation_mode),
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -709,13 +713,13 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "GitHub Releases Page",
+                                stringResource(com.maheswara660.packora.R.string.zh_github_releases_page),
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                "Browse releases and download APKs manually",
+                                stringResource(com.maheswara660.packora.R.string.zh_browse_releases_and_download_apks_manually),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -774,7 +778,7 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "Changelog",
+                                stringResource(com.maheswara660.packora.R.string.zh_changelog),
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -823,13 +827,13 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.width(14.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                "About Packora",
+                                stringResource(com.maheswara660.packora.R.string.zh_about_packora),
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                "Version $installedVersion • Features, credits & open source",
+                                stringResource(com.maheswara660.packora.R.string.zh_about_version_line, installedVersion),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -947,7 +951,7 @@ fun SettingsScreen(
                     currentAppIcon = item.id
                     prefsManager.activeAppIcon = item.id
                     showIconSheet = false
-                    Toast.makeText(context, "Icon set to ${item.displayName}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, String.format(iconSetTemplate, item.displayName), Toast.LENGTH_SHORT).show()
                 }
             )
         }
@@ -971,7 +975,7 @@ fun SettingsScreen(
                     downloadProgressBytes = 0L
                     downloadTotalBytes = asset.sizeBytes
                     scope.launch {
-                        Toast.makeText(context, "Downloading ${asset.name}...", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, String.format(downloadingTemplate, asset.name), Toast.LENGTH_SHORT).show()
                         val result = AppUpdateManager.downloadAndInstallUpdate(
                             context = context,
                             asset = asset,
@@ -989,14 +993,14 @@ fun SettingsScreen(
                             } else {
                                 Toast.makeText(
                                     context,
-                                    "Update saved to ${file.parentFile?.name}/${file.name}. Tap 'INSTALL NOW' to install.",
+                                    context.getString(com.maheswara660.packora.R.string.zh_update_saved_install, file.parentFile?.name ?: "", file.name),
                                     Toast.LENGTH_LONG
                                 ).show()
                             }
                         }.onFailure { err ->
                             Toast.makeText(
                                 context,
-                                "Download failed: ${err.message}",
+                                context.getString(com.maheswara660.packora.R.string.zh_download_failed, err.message ?: ""),
                                 Toast.LENGTH_LONG
                             ).show()
                         }
@@ -1024,7 +1028,7 @@ fun SettingsScreen(
                     } else {
                         updateInstallMode = newMode
                         prefsManager.updateInstallMode = newMode
-                        Toast.makeText(context, "Update mode set to ${newMode.title}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "$updateModeSetPrefix ${newMode.title}", Toast.LENGTH_SHORT).show()
                     }
                 }
             )
@@ -1036,7 +1040,7 @@ fun SettingsScreen(
                     pendingAutomatedMode?.let { mode ->
                         updateInstallMode = mode
                         prefsManager.updateInstallMode = mode
-                        Toast.makeText(context, "Update mode set to ${mode.title}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "$updateModeSetPrefix ${mode.title}", Toast.LENGTH_SHORT).show()
                     }
                     showPlayProtectWarningSheet = false
                     pendingAutomatedMode = null
@@ -1263,13 +1267,13 @@ fun AppUpdateBottomSheet(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "Packora Update Available",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_packora_update_available),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "A newer version is ready to download and install",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_a_newer_version_is_ready_to_download_and_install),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -1291,7 +1295,7 @@ fun AppUpdateBottomSheet(
                 ) {
                     Column {
                         Text(
-                            text = "INSTALLED",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_installed),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Bold
@@ -1317,7 +1321,7 @@ fun AppUpdateBottomSheet(
                             color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
                         ) {
                             Text(
-                                text = "LATEST",
+                                text = stringResource(com.maheswara660.packora.R.string.zh_latest),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Black,
@@ -1361,7 +1365,7 @@ fun AppUpdateBottomSheet(
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
-                                text = "Compatible Architecture Package",
+                                text = stringResource(com.maheswara660.packora.R.string.zh_compatible_architecture_package),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary
@@ -1375,7 +1379,7 @@ fun AppUpdateBottomSheet(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = "Downloaded APK is stored in Downloads/Packora folder (safe if install is cancelled)",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_downloaded_apk_is_stored_in_downloads_packora_folder_safe_if_install_is_),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1395,7 +1399,7 @@ fun AppUpdateBottomSheet(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Release Notes",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_release_notes),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1405,7 +1409,7 @@ fun AppUpdateBottomSheet(
                             color = MaterialTheme.colorScheme.surfaceContainerHighest
                         ) {
                             Text(
-                                text = "GitHub Markdown",
+                                text = stringResource(com.maheswara660.packora.R.string.zh_github_markdown),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.primary,
@@ -1625,13 +1629,13 @@ fun AppIconBottomSheetDialog(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "Select App Icon",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_select_app_icon),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Choose Packora's launcher icon across your system",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_choose_packora_s_launcher_icon_across_your_system),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -1775,13 +1779,13 @@ fun UpdateInstallModeBottomSheetDialog(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "Update Installation Mode",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_update_installation_mode),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Choose how Packora installs WebAPK updates across your system",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_choose_how_packora_installs_webapk_updates_across_your_system),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -1916,7 +1920,7 @@ fun PlayProtectWarningBottomSheet(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Google Play Protect Notice",
+                text = stringResource(com.maheswara660.packora.R.string.zh_google_play_protect_notice),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -1930,7 +1934,7 @@ fun PlayProtectWarningBottomSheet(
                 color = MaterialTheme.colorScheme.primary
             ) {
                 Text(
-                    text = "ACTION REQUIRED",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_action_required),
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onPrimary,
@@ -1941,7 +1945,7 @@ fun PlayProtectWarningBottomSheet(
             Spacer(modifier = Modifier.height(14.dp))
 
             Text(
-                text = "If you want to automate WebAPK updates in this app with this feature, please turn off Google Play Protect so Android does not block background installation sessions.",
+                text = stringResource(com.maheswara660.packora.R.string.zh_if_you_want_to_automate_webapk_updates_in_this_app_with_this_feature_ple),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -2010,7 +2014,7 @@ fun PlayProtectWarningBottomSheet(
                 )
             ) {
                 Text(
-                    text = "UNDERSTOOD",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_understood),
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.8.sp
                 )
@@ -2018,6 +2022,3 @@ fun PlayProtectWarningBottomSheet(
         }
     }
 }
-
-
-

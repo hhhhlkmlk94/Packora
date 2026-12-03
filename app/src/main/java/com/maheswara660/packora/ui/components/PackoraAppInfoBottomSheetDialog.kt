@@ -167,7 +167,7 @@ fun PackoraAppInfoBottomSheetDialog(
                 }
 
                 InfoCard(
-                    title = "Application Architecture",
+                    title = stringResource(com.maheswara660.packora.R.string.zh_application_architecture),
                     icon = Icons.Outlined.Layers
                 ) {
                     InfoRow("Target Mode", appTypeLabel)
@@ -187,7 +187,7 @@ fun PackoraAppInfoBottomSheetDialog(
 
                 // 2. Privacy & Anti-Fingerprinting Shield
                 InfoCard(
-                    title = "Stealth Privacy Shield",
+                    title = stringResource(com.maheswara660.packora.R.string.zh_stealth_privacy_shield),
                     icon = Icons.Outlined.Security
                 ) {
                     val disguised = item?.disguiseFingerprint == true
@@ -216,7 +216,7 @@ fun PackoraAppInfoBottomSheetDialog(
 
                 // 4. Encrypted DNS & Security
                 InfoCard(
-                    title = "Network & Cryptography",
+                    title = stringResource(com.maheswara660.packora.R.string.zh_network_cryptography),
                     icon = Icons.Outlined.Dns
                 ) {
                     val doh = item?.dohProvider ?: "SYSTEM"
@@ -259,7 +259,7 @@ fun PackoraAppInfoBottomSheetDialog(
                                 context.startActivity(intent)
                                 onDismiss()
                             } else {
-                                Toast.makeText(context, "App is not installed", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_app_is_not_installed), Toast.LENGTH_SHORT).show()
                             }
                         } catch (e: Exception) {
                             Toast.makeText(context, "Cannot launch: ${e.message}", Toast.LENGTH_SHORT).show()
@@ -311,7 +311,7 @@ fun PackoraAppInfoBottomSheetDialog(
                 )
             ) {
                 Text(
-                    text = "UNDERSTOOD",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_understood),
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.8.sp
                 )

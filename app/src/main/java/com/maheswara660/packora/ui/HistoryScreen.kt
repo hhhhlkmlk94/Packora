@@ -99,14 +99,14 @@ fun HistoryScreen(
                 title = {
                     Column {
                         Text(
-                            "Build History",
+                            stringResource(com.maheswara660.packora.R.string.zh_build_history),
                             fontWeight = FontWeight.Black,
                             fontSize = 22.sp,
                             letterSpacing = (-0.5).sp,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            "${historyList.size} build${if (historyList.size == 1) "" else "s"} recorded",
+                            stringResource(com.maheswara660.packora.R.string.zh_history_count, historyList.size),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Medium
@@ -126,7 +126,7 @@ fun HistoryScreen(
                     ) {
                         Icon(
                             imageVector = if (isSearchActive) Icons.Outlined.Close else Icons.Outlined.Search,
-                            contentDescription = if (isSearchActive) "Close Search" else "Open Search"
+                            contentDescription = if (isSearchActive) stringResource(com.maheswara660.packora.R.string.zh_close_search) else stringResource(com.maheswara660.packora.R.string.zh_open_search)
                         )
                     }
 
@@ -204,14 +204,14 @@ fun HistoryScreen(
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
-                        text = if (searchQuery.isNotBlank()) "No apps matching '$searchQuery'" else "No Build History Yet",
+                        text = if (searchQuery.isNotBlank()) stringResource(com.maheswara660.packora.R.string.zh_no_apps_matching, searchQuery) else stringResource(com.maheswara660.packora.R.string.zh_no_build_history_yet),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Apps generated with Packora will appear here so you can easily update version code & name.",
+                        text = stringResource(com.maheswara660.packora.R.string.zh_history_empty_desc),
                         style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Center,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -401,13 +401,13 @@ fun HistoryScreen(
 
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            text = "Clear Build History?",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_clear_build_history),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center
                         )
                         Text(
-                            text = "Are you sure you want to permanently delete all saved WebAPK build configurations?",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_clear_history_confirm_body),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -431,7 +431,7 @@ fun HistoryScreen(
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             Text(
-                                text = "This action will remove all saved URLs and package configs from your device.",
+                                text = stringResource(com.maheswara660.packora.R.string.zh_clear_history_warning),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -512,13 +512,13 @@ fun HistoryScreen(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = "Remove ${target.appName}?",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_remove_history_title, target.appName),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center
                         )
                         Text(
-                            text = "Are you sure you want to remove this build configuration from history?",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_remove_history_confirm),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -612,7 +612,7 @@ fun HistoryScreen(
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             Text(
-                                text = "This removes the saved build record and APK reference from Packora.",
+                                text = stringResource(com.maheswara660.packora.R.string.zh_remove_history_detail),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )
@@ -675,4 +675,3 @@ fun HistoryScreen(
     }
 }
 }
-

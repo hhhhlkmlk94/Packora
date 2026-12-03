@@ -111,6 +111,8 @@ fun BuildScreen(
     val context = LocalContext.current
     val urlPastedMessage = stringResource(com.maheswara660.packora.R.string.zh_url_pasted_from_clipboard)
     val clipboardEmptyMessage = stringResource(com.maheswara660.packora.R.string.zh_clipboard_is_empty)
+    val scraperStartingMessage = stringResource(com.maheswara660.packora.R.string.zh_scraper_starting)
+    val checkUrlMessage = stringResource(com.maheswara660.packora.R.string.zh_check_url)
     val coroutineScope = rememberCoroutineScope()
     val sharedPrefs = remember { context.getSharedPreferences("packora_prefs", Context.MODE_PRIVATE) }
     val historyManager = remember { BuildHistoryManager(context) }
@@ -421,7 +423,7 @@ fun BuildScreen(
                                 Text(stringResource(com.maheswara660.packora.R.string.zh_offline_website_bundler), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
                             }
                             Text(
-                                "Crawls and compiles HTML, CSS, JavaScript, and assets into an offline standalone package with no network needed at runtime.",
+                                stringResource(com.maheswara660.packora.R.string.zh_build_offline_desc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -437,7 +439,7 @@ fun BuildScreen(
                                     )
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Text(
-                                        text = scrapeProgressStatus.ifBlank { "Scraping and bundling assets..." },
+                                        text = scrapeProgressStatus.ifBlank { stringResource(com.maheswara660.packora.R.string.zh_scraping_assets) },
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.secondary,
                                         fontWeight = FontWeight.SemiBold
@@ -447,11 +449,11 @@ fun BuildScreen(
                                 Button(
                                     onClick = {
                                         if (url.isBlank()) {
-                                            Toast.makeText(context, "Enter a valid URL to crawl and bundle offline", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_enter_a_valid_url_to_crawl_and_bundle_offline), Toast.LENGTH_SHORT).show()
                                             return@Button
                                         }
                                         isScrapingOffline = true
-                                        scrapeProgressStatus = "Starting scraper..."
+                                        scrapeProgressStatus = scraperStartingMessage
                                         coroutineScope.launch(Dispatchers.IO) {
                                             try {
                                                 val scraper = PackoraWebScraper(context)
@@ -467,22 +469,22 @@ fun BuildScreen(
                                                 ) { prog ->
                                                     Handler(Looper.getMainLooper()).post {
                                                         scrapedOfflineFilesCount = prog.downloadedCount
-                                                        scrapeProgressStatus = "Downloaded ${prog.downloadedCount} assets (${prog.bytesDownloaded / 1024} KB)"
+                                                        scrapeProgressStatus = context.getString(com.maheswara660.packora.R.string.zh_downloaded_assets_progress, prog.downloadedCount, prog.bytesDownloaded / 1024)
                                                     }
                                                 }
                                                 withContext(Dispatchers.Main) {
                                                     isScrapingOffline = false
                                                     if (res.isSuccess) {
                                                         scrapedOfflineDir = outDir
-                                                        Toast.makeText(context, "Offline pack ready! ${scrapedOfflineFilesCount} assets bundled.", Toast.LENGTH_LONG).show()
+                                                        Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_scrape_success, scrapedOfflineFilesCount), Toast.LENGTH_LONG).show()
                                                     } else {
-                                                        Toast.makeText(context, "Scrape completed with warnings: ${res.exceptionOrNull()?.message ?: "Check URL"}", Toast.LENGTH_LONG).show()
+                                                        Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_scrape_warning, res.exceptionOrNull()?.message ?: checkUrlMessage), Toast.LENGTH_LONG).show()
                                                     }
                                                 }
                                             } catch (e: Exception) {
                                                 withContext(Dispatchers.Main) {
                                                     isScrapingOffline = false
-                                                    Toast.makeText(context, "Scraper error: ${e.message}", Toast.LENGTH_LONG).show()
+                                                    Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_scraper_error, e.message ?: ""), Toast.LENGTH_LONG).show()
                                                 }
                                             }
                                         }
@@ -520,7 +522,7 @@ fun BuildScreen(
                                 Text(stringResource(com.maheswara660.packora.R.string.zh_frontend_spa_runtime_engine), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
                             }
                             Text(
-                                "Applies specialized client-side routing, service workers, DOM storage, and offline caching for React, Vue, Vite, Svelte, and Next/Nuxt static apps.",
+                                stringResource(com.maheswara660.packora.R.string.zh_spa_description),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -564,7 +566,7 @@ fun BuildScreen(
                                 Text(stringResource(com.maheswara660.packora.R.string.zh_multi_site_destination_hub), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
                             }
                             Text(
-                                "Aggregate multiple web destinations into tabs. Enter additional site URLs below (separated by commas or newlines). The main URL above serves as the primary home tab.",
+                                stringResource(com.maheswara660.packora.R.string.zh_multi_site_description),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -602,7 +604,7 @@ fun BuildScreen(
                                 Text(stringResource(com.maheswara660.packora.R.string.zh_media_streamer_runtime), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
                             }
                             Text(
-                                "Optimized for audio and video streaming platforms with auto-keep-screen-on and background audio playback.",
+                                stringResource(com.maheswara660.packora.R.string.zh_media_description),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -854,7 +856,7 @@ fun BuildScreen(
                                         isFetchingIcon = false
                                     }
                                 } else {
-                                    Toast.makeText(context, "Enter a website URL first", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_enter_a_website_url_first), Toast.LENGTH_SHORT).show()
                                 }
                             },
                             modifier = Modifier.weight(1f).height(38.dp),
@@ -871,7 +873,7 @@ fun BuildScreen(
 
             // 3. Capabilities FilterChips
             Text(
-                "Capabilities & Toggles",
+                stringResource(com.maheswara660.packora.R.string.zh_capabilities_toggles),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
@@ -980,7 +982,7 @@ fun BuildScreen(
 
             // 4. Grouped Accordion Cards (Play Store Style)
             Text(
-                "Build & Packaging Configuration",
+                stringResource(com.maheswara660.packora.R.string.zh_build_packaging_configuration),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
@@ -1016,7 +1018,7 @@ fun BuildScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(stringResource(com.maheswara660.packora.R.string.zh_package_identity_versioning), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
                             Text(
-                                if (packageName.isNotBlank()) "$packageName (${if (versionName.isNotBlank()) "v$versionName" else "v1.0.0"})" else "Automatic Package & Version",
+                                if (packageName.isNotBlank()) "$packageName (${if (versionName.isNotBlank()) "v$versionName" else "v1.0.0"})" else stringResource(com.maheswara660.packora.R.string.zh_automatic_package_version),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -1103,7 +1105,7 @@ fun BuildScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(stringResource(com.maheswara660.packora.R.string.zh_output_storage_folder), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
                             Text(
-                                if (useCustomDownloadFolder && customDownloadFolder.isNotBlank()) customDownloadFolder else "Downloads/Packora (Default)",
+                                if (useCustomDownloadFolder && customDownloadFolder.isNotBlank()) customDownloadFolder else stringResource(com.maheswara660.packora.R.string.zh_downloads_packora_default),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -1170,7 +1172,7 @@ fun BuildScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(stringResource(com.maheswara660.packora.R.string.zh_privacy_fingerprint_disguise), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
                             Text(
-                                if (disguiseFingerprint) "Active • 50+ Spoofed Hardware Vectors" else "Standard Privacy Mode",
+                                if (disguiseFingerprint) "Active • 50+ Spoofed Hardware Vectors" else stringResource(com.maheswara660.packora.R.string.zh_standard_privacy_mode),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (disguiseFingerprint) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -1279,7 +1281,7 @@ fun BuildScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(stringResource(com.maheswara660.packora.R.string.zh_ad_block_tracker_defense), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
                             Text(
-                                if (adBlockEnabled) "Ad-Blocker Active • Cosmetic Hiding On" else "Ad-Blocker Disabled",
+                                if (adBlockEnabled) "Ad-Blocker Active • Cosmetic Hiding On" else stringResource(com.maheswara660.packora.R.string.zh_ad_blocker_disabled),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (adBlockEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -1463,7 +1465,7 @@ fun BuildScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(stringResource(com.maheswara660.packora.R.string.zh_signing_keystore), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
                             Text(
-                                if (useCustomKeystore && keyAlias.isNotBlank()) "Custom: $keyAlias" else "Packora Default Play Signing Key",
+                                if (useCustomKeystore && keyAlias.isNotBlank()) "Custom: $keyAlias" else stringResource(com.maheswara660.packora.R.string.zh_packora_default_play_signing_key),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -1801,7 +1803,7 @@ fun BuildScreen(
                 onApply = { editedBitmap ->
                     iconUri = null
                     onAutoFetchedIconBitmapChange(editedBitmap)
-                    Toast.makeText(context, "Zoomed icon applied", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_zoomed_icon_applied), Toast.LENGTH_SHORT).show()
                 }
             )
         }
@@ -1815,9 +1817,9 @@ fun BuildScreen(
                     iconUri = null
                     onAutoFetchedIconBitmapChange(selectedBmp)
                     if (selectedBmp == null) {
-                        Toast.makeText(context, "Icon reset to default mascot", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_icon_reset_to_default_mascot), Toast.LENGTH_SHORT).show()
                     } else {
-                        Toast.makeText(context, "Selected icon applied", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_selected_icon_applied), Toast.LENGTH_SHORT).show()
                     }
                 }
             )
@@ -1874,13 +1876,13 @@ fun BuildScreen(
 
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            text = "Reset All Details?",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_reset_all_details),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center
                         )
                         Text(
-                            text = "Reset all form inputs, website details, custom package settings, keystores, and advanced options to default?",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_reset_all_form_inputs_website_details_custom_package_settings_keystores_),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -1969,7 +1971,7 @@ fun BuildScreen(
                                     .apply()
 
                                 showClearConfirmSheet = false
-                                Toast.makeText(context, "All details cleared and reset", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_all_details_cleared_and_reset), Toast.LENGTH_SHORT).show()
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                             modifier = Modifier.weight(1f).height(48.dp),
@@ -2021,13 +2023,13 @@ fun BuildScreen(
 
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            text = "App Generated Successfully!",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_app_generated_successfully),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             textAlign = TextAlign.Center
                         )
                         Text(
-                            text = "Your custom WebAPK is ready for installation.",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_your_custom_webapk_is_ready_for_installation),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -2250,13 +2252,13 @@ fun IconZoomerBottomSheet(
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
-                        text = "Icon Zoomer & Background Fill",
+                        text = stringResource(com.maheswara660.packora.R.string.zh_icon_zoomer_background_fill),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center
                     )
                     Text(
-                        text = "Scale icon size, auto-match background, or pick custom colors.",
+                        text = stringResource(com.maheswara660.packora.R.string.zh_scale_icon_size_auto_match_background_or_pick_custom_colors),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -2481,13 +2483,13 @@ fun MultiIconPickerSheet(
 
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = "Select App Icon",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_select_app_icon),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Choose from default mascot or highest quality icons fetched from website sources.",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_choose_from_default_mascot_or_highest_quality_icons_fetched_from_website),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -2969,13 +2971,13 @@ fun EnterHexColorBottomSheet(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "Enter Hex Color",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_enter_hex_color),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Specify a custom hex color code for your icon background fill",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_specify_a_custom_hex_color_code_for_your_icon_background_fill),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -3001,7 +3003,7 @@ fun EnterHexColorBottomSheet(
                         )
                     } else {
                         Text(
-                            text = "Color Preview",
+                            text = stringResource(com.maheswara660.packora.R.string.zh_color_preview),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -3052,7 +3054,7 @@ fun EnterHexColorBottomSheet(
                             focusManager.clearFocus(force = true)
                             onColorConfirmed(parsedColor)
                         } else {
-                            Toast.makeText(context, "Please enter a valid hex color (e.g. #FF5722)", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_please_enter_a_valid_hex_color_e_g_ff5722), Toast.LENGTH_SHORT).show()
                         }
                     },
                     enabled = parsedColor != null,
@@ -3207,13 +3209,13 @@ fun DnsProviderBottomSheetDialog(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "Encrypted DNS Provider",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_encrypted_dns_provider),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Select a secure DNS-over-HTTPS resolver for this WebAPK",
+                    text = stringResource(com.maheswara660.packora.R.string.zh_select_a_secure_dns_over_https_resolver_for_this_webapk),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
