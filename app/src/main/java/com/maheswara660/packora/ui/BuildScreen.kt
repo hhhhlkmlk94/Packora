@@ -120,6 +120,10 @@ fun BuildScreen(
     val selectedIconAppliedMessage = stringResource(com.maheswara660.packora.R.string.zh_selected_icon_applied)
     val detailsResetMessage = stringResource(com.maheswara660.packora.R.string.zh_all_details_cleared_and_reset)
     val validHexColorMessage = stringResource(com.maheswara660.packora.R.string.zh_valid_hex_color)
+    val scrapeSuccessTemplate = stringResource(com.maheswara660.packora.R.string.zh_scrape_success)
+    val scrapeWarningTemplate = stringResource(com.maheswara660.packora.R.string.zh_scrape_warning)
+    val scraperErrorTemplate = stringResource(com.maheswara660.packora.R.string.zh_scraper_error)
+    val downloadedProgressTemplate = stringResource(com.maheswara660.packora.R.string.zh_downloaded_assets_progress)
     val coroutineScope = rememberCoroutineScope()
     val sharedPrefs = remember { context.getSharedPreferences("packora_prefs", Context.MODE_PRIVATE) }
     val historyManager = remember { BuildHistoryManager(context) }
@@ -476,22 +480,22 @@ fun BuildScreen(
                                                 ) { prog ->
                                                     Handler(Looper.getMainLooper()).post {
                                                         scrapedOfflineFilesCount = prog.downloadedCount
-                                                        scrapeProgressStatus = context.getString(com.maheswara660.packora.R.string.zh_downloaded_assets_progress, prog.downloadedCount, prog.bytesDownloaded / 1024)
+                                                        scrapeProgressStatus = String.format(downloadedProgressTemplate, prog.downloadedCount, prog.bytesDownloaded / 1024)
                                                     }
                                                 }
                                                 withContext(Dispatchers.Main) {
                                                     isScrapingOffline = false
                                                     if (res.isSuccess) {
                                                         scrapedOfflineDir = outDir
-                                                        Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_scrape_success, scrapedOfflineFilesCount), Toast.LENGTH_LONG).show()
+                                                        Toast.makeText(context, String.format(scrapeSuccessTemplate, scrapedOfflineFilesCount), Toast.LENGTH_LONG).show()
                                                     } else {
-                                                        Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_scrape_warning, res.exceptionOrNull()?.message ?: checkUrlMessage), Toast.LENGTH_LONG).show()
+                                                        Toast.makeText(context, String.format(scrapeWarningTemplate, res.exceptionOrNull()?.message ?: checkUrlMessage), Toast.LENGTH_LONG).show()
                                                     }
                                                 }
                                             } catch (e: Exception) {
                                                 withContext(Dispatchers.Main) {
                                                     isScrapingOffline = false
-                                                    Toast.makeText(context, context.getString(com.maheswara660.packora.R.string.zh_scraper_error, e.message ?: ""), Toast.LENGTH_LONG).show()
+                                                    Toast.makeText(context, String.format(scraperErrorTemplate, e.message ?: ""), Toast.LENGTH_LONG).show()
                                                 }
                                             }
                                         }
