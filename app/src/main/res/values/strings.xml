@@ -41,7 +41,7 @@
     <string name="zh_report_issue_feedback">Report Issue &amp; Feedback</string>
     <string name="zh_submit_bug_reports_or_feature_requests">Submit bug reports or feature requests</string>
     <string name="zh_open_source_license">Open Source License</string>
-    <string name="zh_view_the_project_s_license">View the project\'s license</string>
+    <string name="zh_view_the_project_s_license">View the project&apos;s license</string>
     <string name="zh_back">Back</string>
     <string name="zh_back_to_settings">Back to Settings</string>
     <string name="zh_packora_logo">Packora Logo</string>
@@ -129,8 +129,8 @@
     <string name="zh_automatically_launches_the_package_installer_dialog_once_an_update_is_">Automatically launches the package installer dialog once an update is compiled</string>
     <string name="zh_manual">Manual</string>
     <string name="zh_never_prompts_installer_automatically_build_updates_and_tap_install_on">Never prompts installer automatically; build updates and tap Install on each card</string>
-    <string name="zh_automate_update_all_only">Automate \'Update All\' Only</string>
-    <string name="zh_silently_installs_updates_during_batch_update_all_single_updates_promp">Silently installs updates during batch \'Update All\'; single updates prompt installer</string>
+    <string name="zh_automate_update_all_only">Automate &apos;Update All&apos; Only</string>
+    <string name="zh_silently_installs_updates_during_batch_update_all_single_updates_promp">Silently installs updates during batch &apos;Update All&apos;; single updates prompt installer</string>
     <string name="zh_automate_all_updates">Automate All Updates</string>
     <string name="zh_silently_installs_all_webapk_and_packora_updates_in_the_background_wit">Silently installs all WebAPK and Packora updates in the background without installer prompts</string>
     <string name="zh_choose_how_your_available_updates_are_arranged">Choose how your available updates are arranged</string>

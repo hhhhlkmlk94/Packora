@@ -50,6 +50,7 @@ fun PackoraAppInfoBottomSheetDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
+    val appNotInstalledMessage = stringResource(com.maheswara660.packora.R.string.zh_app_is_not_installed)
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -259,7 +260,7 @@ fun PackoraAppInfoBottomSheetDialog(
                                 context.startActivity(intent)
                                 onDismiss()
                             } else {
-                                Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_app_is_not_installed), Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, appNotInstalledMessage, Toast.LENGTH_SHORT).show()
                             }
                         } catch (e: Exception) {
                             Toast.makeText(context, "Cannot launch: ${e.message}", Toast.LENGTH_SHORT).show()

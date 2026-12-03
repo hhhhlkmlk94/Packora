@@ -91,6 +91,7 @@ fun MyAppsScreen(
     onReuseConfig: ((HistoryItem) -> Unit)? = null
 ) {
     val context = LocalContext.current
+    val scanningAppsMessage = stringResource(com.maheswara660.packora.R.string.zh_scanning_for_apps)
     val coroutineScope = rememberCoroutineScope()
     val historyManager = remember { BuildHistoryManager(context) }
 
@@ -169,7 +170,7 @@ fun MyAppsScreen(
                     IconButton(
                         onClick = {
                             com.maheswara660.packora.manager.InstalledAppsManager.scanApps(context, force = true)
-                            Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_scanning_for_apps), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, scanningAppsMessage, Toast.LENGTH_SHORT).show()
                         }
                     ) {
                         Icon(Icons.Outlined.Refresh, contentDescription =  stringResource(com.maheswara660.packora.R.string.zh_refresh_apps))

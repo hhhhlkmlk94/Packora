@@ -113,6 +113,13 @@ fun BuildScreen(
     val clipboardEmptyMessage = stringResource(com.maheswara660.packora.R.string.zh_clipboard_is_empty)
     val scraperStartingMessage = stringResource(com.maheswara660.packora.R.string.zh_scraper_starting)
     val checkUrlMessage = stringResource(com.maheswara660.packora.R.string.zh_check_url)
+    val enterValidUrlMessage = stringResource(com.maheswara660.packora.R.string.zh_enter_valid_url)
+    val enterWebsiteUrlMessage = stringResource(com.maheswara660.packora.R.string.zh_enter_a_website_url_first)
+    val zoomedIconAppliedMessage = stringResource(com.maheswara660.packora.R.string.zh_zoom_icon_applied)
+    val resetIconDefaultMessage = stringResource(com.maheswara660.packora.R.string.zh_reset_icon_default)
+    val selectedIconAppliedMessage = stringResource(com.maheswara660.packora.R.string.zh_selected_icon_applied)
+    val detailsResetMessage = stringResource(com.maheswara660.packora.R.string.zh_all_details_cleared_and_reset)
+    val validHexColorMessage = stringResource(com.maheswara660.packora.R.string.zh_valid_hex_color)
     val coroutineScope = rememberCoroutineScope()
     val sharedPrefs = remember { context.getSharedPreferences("packora_prefs", Context.MODE_PRIVATE) }
     val historyManager = remember { BuildHistoryManager(context) }
@@ -449,7 +456,7 @@ fun BuildScreen(
                                 Button(
                                     onClick = {
                                         if (url.isBlank()) {
-                                            Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_enter_a_valid_url_to_crawl_and_bundle_offline), Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, enterValidUrlMessage, Toast.LENGTH_SHORT).show()
                                             return@Button
                                         }
                                         isScrapingOffline = true
@@ -856,7 +863,7 @@ fun BuildScreen(
                                         isFetchingIcon = false
                                     }
                                 } else {
-                                    Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_enter_a_website_url_first), Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, enterWebsiteUrlMessage, Toast.LENGTH_SHORT).show()
                                 }
                             },
                             modifier = Modifier.weight(1f).height(38.dp),
@@ -1803,7 +1810,7 @@ fun BuildScreen(
                 onApply = { editedBitmap ->
                     iconUri = null
                     onAutoFetchedIconBitmapChange(editedBitmap)
-                    Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_zoomed_icon_applied), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, zoomedIconAppliedMessage, Toast.LENGTH_SHORT).show()
                 }
             )
         }
@@ -1817,9 +1824,9 @@ fun BuildScreen(
                     iconUri = null
                     onAutoFetchedIconBitmapChange(selectedBmp)
                     if (selectedBmp == null) {
-                        Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_icon_reset_to_default_mascot), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, resetIconDefaultMessage, Toast.LENGTH_SHORT).show()
                     } else {
-                        Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_selected_icon_applied), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, selectedIconAppliedMessage, Toast.LENGTH_SHORT).show()
                     }
                 }
             )
@@ -1971,7 +1978,7 @@ fun BuildScreen(
                                     .apply()
 
                                 showClearConfirmSheet = false
-                                Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_all_details_cleared_and_reset), Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, detailsResetMessage, Toast.LENGTH_SHORT).show()
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                             modifier = Modifier.weight(1f).height(48.dp),
@@ -3054,7 +3061,7 @@ fun EnterHexColorBottomSheet(
                             focusManager.clearFocus(force = true)
                             onColorConfirmed(parsedColor)
                         } else {
-                            Toast.makeText(context, stringResource(com.maheswara660.packora.R.string.zh_please_enter_a_valid_hex_color_e_g_ff5722), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, validHexColorMessage, Toast.LENGTH_SHORT).show()
                         }
                     },
                     enabled = parsedColor != null,
