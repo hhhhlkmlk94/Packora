@@ -83,6 +83,10 @@ fun SettingsScreen(
     val updateModeSetPrefix = stringResource(com.maheswara660.packora.R.string.zh_update_mode_set_prefix)
     val iconSetTemplate = stringResource(com.maheswara660.packora.R.string.zh_icon_set_to)
     val downloadingTemplate = stringResource(com.maheswara660.packora.R.string.zh_downloading_asset)
+    val updateUpToDateTemplate = stringResource(com.maheswara660.packora.R.string.zh_update_check_up_to_date)
+    val updateCheckFailedTemplate = stringResource(com.maheswara660.packora.R.string.zh_update_check_failed)
+    val updateSavedInstallTemplate = stringResource(com.maheswara660.packora.R.string.zh_update_saved_install)
+    val downloadFailedTemplate = stringResource(com.maheswara660.packora.R.string.zh_download_failed)
 
     var currentTheme by remember { mutableStateOf(prefsManager.themeMode) }
     var currentAccent by remember { mutableStateOf(prefsManager.colorAccent) }
@@ -559,7 +563,7 @@ fun SettingsScreen(
                                             isCheckingUpdate = false
                                             Toast.makeText(
                                                 context,
-                                                context.getString(com.maheswara660.packora.R.string.zh_update_check_up_to_date, result.currentVersion),
+                                                String.format(updateUpToDateTemplate, result.currentVersion),
                                                 Toast.LENGTH_SHORT
                                             ).show()
                                         }
@@ -572,7 +576,7 @@ fun SettingsScreen(
                                             isCheckingUpdate = false
                                             Toast.makeText(
                                                 context,
-                                                context.getString(com.maheswara660.packora.R.string.zh_update_check_failed, result.message),
+                                                String.format(updateCheckFailedTemplate, result.message),
                                                 Toast.LENGTH_LONG
                                             ).show()
                                         }
@@ -993,14 +997,14 @@ fun SettingsScreen(
                             } else {
                                 Toast.makeText(
                                     context,
-                                    context.getString(com.maheswara660.packora.R.string.zh_update_saved_install, file.parentFile?.name ?: "", file.name),
+                                    String.format(updateSavedInstallTemplate, file.parentFile?.name ?: "", file.name),
                                     Toast.LENGTH_LONG
                                 ).show()
                             }
                         }.onFailure { err ->
                             Toast.makeText(
                                 context,
-                                context.getString(com.maheswara660.packora.R.string.zh_download_failed, err.message ?: ""),
+                                String.format(downloadFailedTemplate, err.message ?: ""),
                                 Toast.LENGTH_LONG
                             ).show()
                         }
